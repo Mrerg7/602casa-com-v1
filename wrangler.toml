@@ -1,4 +1,5 @@
 name = "602casa-com-v1"
+main = "src/worker.ts"
 compatibility_date = "2026-06-30"
 workers_dev = true
 
@@ -6,6 +7,12 @@ workers_dev = true
 pattern = "602casa.com/*"
 zone_name = "602casa.com"
 
+[[routes]]
+pattern = "www.602casa.com/*"
+zone_name = "602casa.com"
+
 [assets]
 directory = "./dist"
-html_handling = "auto-trailing-slash"
+binding = "ASSETS"
+html_handling = "force-trailing-slash"
+not_found_handling = "404-page"
