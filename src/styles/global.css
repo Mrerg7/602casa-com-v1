@@ -1,3 +1,20 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+
+  dialog {
+    margin: auto;
+    max-width: calc(100% - 1.5rem);
+  }
+
+  dialog::backdrop {
+    background: rgb(15 23 42 / 0.6);
+    backdrop-filter: blur(4px);
+  }
+}

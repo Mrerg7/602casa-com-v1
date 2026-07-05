@@ -93,6 +93,7 @@ const productSchema = {
     <meta name="google-site-verification" content="Rc0Aaa9IaqMIh6MykVUjSbZVovDxK1nblYTH61Mwyns" />
     <link rel="canonical" href={canonicalURL} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preload" as="image" href={ogImage} fetchpriority="high" />
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
@@ -151,7 +152,7 @@ const productSchema = {
     }`}>
     </script>
   </head>
-  <body class="bg-slate-50 text-slate-900 antialiased">
+  <body class="bg-slate-50 text-slate-900 antialiased overflow-x-hidden">
     <slot />
   </body>
 </html>
