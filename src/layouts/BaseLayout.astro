@@ -10,10 +10,75 @@ export interface Props {
 const {
   title,
   description,
-  ogImage = 'https://picsum.photos/id/160/1200/630',
+  ogImage = new URL('/favicon.svg', Astro.site).toString(),
 } = Astro.props;
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site).toString();
+
+const productSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Product',
+  name: '602Casa.com Premium Domain',
+  description:
+    'Premium .com domain for homes in Phoenix 602 area code. Ideal for real estate platforms, home services, and property branding.',
+  url: Astro.site?.toString(),
+  image: ogImage,
+  category: 'Digital Asset / Domain Name',
+  brand: {
+    '@type': 'Brand',
+    name: '602Casa.com',
+  },
+  offers: {
+    '@type': 'Offer',
+    url: canonicalURL,
+    price: '0',
+    priceCurrency: 'USD',
+    availability: 'https://schema.org/InStock',
+    itemCondition: 'https://schema.org/NewCondition',
+    seller: {
+      '@type': 'Organization',
+      name: 'DesertRich LLC',
+      contactPoint: {
+        '@type': 'ContactPoint',
+        email: 'sales@desertrich.com',
+        contactType: 'sales',
+        availableLanguage: 'English',
+      },
+    },
+    shippingDetails: {
+      '@type': 'OfferShippingDetails',
+      shippingRate: {
+        '@type': 'MonetaryAmount',
+        value: 0,
+        currency: 'USD',
+      },
+      deliveryTime: {
+        '@type': 'ShippingDeliveryTime',
+        handlingTime: {
+          '@type': 'QuantitativeValue',
+          minValue: 1,
+          maxValue: 3,
+          unitCode: 'DAY',
+        },
+        transitTime: {
+          '@type': 'QuantitativeValue',
+          minValue: 0,
+          maxValue: 0,
+          unitCode: 'DAY',
+        },
+      },
+      shippingDestination: {
+        '@type': 'DefinedRegion',
+        addressCountry: 'US',
+      },
+    },
+    hasMerchantReturnPolicy: {
+      '@type': 'MerchantReturnPolicy',
+      applicableCountry: 'US',
+      returnPolicyCategory: 'https://schema.org/MerchantReturnNotPermitted',
+    },
+  },
+};
 ---
 
 <!doctype html>
@@ -68,35 +133,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site).toString();
     </script>
 
     <!-- Structured Data: Product (Domain Listing) -->
-    <script type="application/ld+json" is:inline set:html={`{
-      "@context": "https://schema.org",
-      "@type": "Product",
-      "name": "602Casa.com Premium Domain",
-      "description": "Premium .com domain for homes in Phoenix 602 area code. Ideal for real estate platforms, home services, and property branding.",
-      "url": "${Astro.site}",
-      "category": "Digital Asset / Domain Name",
-      "brand": {
-        "@type": "Brand",
-        "name": "602Casa.com"
-      },
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "USD",
-        "availability": "https://schema.org/OnlineOnly",
-        "seller": {
-          "@type": "Organization",
-          "name": "DesertRich LLC",
-          "contactPoint": {
-            "@type": "ContactPoint",
-            "email": "sales@desertrich.com",
-            "contactType": "sales",
-            "availableLanguage": "English"
-          }
-        }
-      }
-    }`}>
-    </script>
+    <script type="application/ld+json" set:html={JSON.stringify(productSchema)} />
 
     <!-- Structured Data: Organization -->
     <script type="application/ld+json" is:inline set:html={`{
