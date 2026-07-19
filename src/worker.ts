@@ -9,7 +9,13 @@ function canonicalRedirect(request: Request): Response | null {
   const canonical = new URL(url.pathname + url.search, `https://${CANONICAL_HOST}`);
 
   if (url.hostname !== CANONICAL_HOST || url.protocol !== 'https:') {
-    return Response.redirect(canonical.toString(), 301);
+    return new Response(null, {
+      status: 301,
+      headers: {
+        Location: canonical.toString(),
+        'X-Robots-Tag': 'noindex',
+      },
+    });
   }
 
   return null;
