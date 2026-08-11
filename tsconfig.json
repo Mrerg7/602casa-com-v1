@@ -7,5 +7,5 @@
     }
   },
   "include": [".astro/types.d.ts", "**/*"],
-  "exclude": ["dist", "src/worker.ts"]
+  "exclude": ["dist", "src/worker.ts", "src/canonical.ts", "src/canonical.test.ts"]
 }

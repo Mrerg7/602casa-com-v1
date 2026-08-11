@@ -21,7 +21,7 @@ const heroImage =
             </div>
             <div class="min-w-0">
               <span class="font-display text-xl sm:text-2xl font-semibold tracking-tighter">Casa</span>
-              <span class="text-[10px] sm:text-xs font-mono text-slate-400 tracking-[3px] block -mt-1">.COM</span>
+              <span class="text-xs font-mono text-slate-400 tracking-[3px] block -mt-1">.COM</span>
             </div>
           </div>
         </div>
@@ -36,19 +36,21 @@ const heroImage =
         <div class="flex items-center gap-x-2 sm:gap-x-3 flex-shrink-0">
           <button
             onclick="document.getElementById('offer-modal').showModal()"
-            class="hidden sm:inline-flex items-center px-4 lg:px-5 py-2.5 text-sm font-semibold rounded-2xl border border-slate-300 hover:bg-slate-50 transition-all active:scale-[0.985]"
+            class="hidden sm:inline-flex items-center min-h-12 px-4 lg:px-5 py-2.5 text-sm font-semibold rounded-2xl border border-slate-300 hover:bg-slate-50 transition-all active:scale-[0.985]"
           >
             Make an Offer
           </button>
           <button
             onclick="document.getElementById('offer-modal').showModal()"
-            class="inline-flex items-center gap-x-2 px-4 sm:px-6 py-2.5 text-sm font-semibold bg-slate-900 hover:bg-black text-white rounded-2xl transition-all active:scale-[0.985] shadow-sm"
+            class="inline-flex items-center justify-center gap-x-2 min-h-12 px-4 sm:px-6 py-2.5 text-sm font-semibold bg-slate-900 hover:bg-black text-white rounded-2xl transition-all active:scale-[0.985] shadow-sm"
           >
             <span>Inquire Now</span>
           </button>
           <button
             id="mobile-menu-btn"
-            class="md:hidden w-10 h-10 flex items-center justify-center text-slate-600 hover:text-slate-900"
+            type="button"
+            aria-label="Open menu"
+            class="md:hidden w-12 h-12 flex items-center justify-center text-slate-600 hover:text-slate-900"
           >
             <i class="fa-solid fa-bars text-xl"></i>
           </button>
@@ -74,7 +76,7 @@ const heroImage =
       <div class="max-w-4xl">
         <div class="inline-flex items-center gap-x-2 px-3 sm:px-4 py-1.5 rounded-3xl bg-white/10 backdrop-blur-md border border-white/20 mb-6 sm:mb-8">
           <div class="w-2 h-2 bg-emerald-400 rounded-full animate-pulse flex-shrink-0"></div>
-          <span class="text-[10px] sm:text-xs font-semibold tracking-widest uppercase">Premium Domain &bull; Available Now</span>
+          <span class="text-xs font-semibold tracking-widest uppercase">Premium Domain &bull; Available Now</span>
         </div>
 
         <h1 class="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-display tracking-tighter leading-none mb-4 sm:mb-6">
@@ -244,11 +246,11 @@ const heroImage =
             <div class="mt-6 sm:mt-8 flex flex-wrap items-center gap-3 text-sm">
               <div class="px-4 py-2 bg-white border border-slate-200 rounded-2xl text-center">
                 <div class="font-mono text-xl font-semibold text-slate-900">Strong</div>
-                <div class="text-[10px] text-slate-500 tracking-wider">Buyer &amp; Seller Demand</div>
+                <div class="text-xs text-slate-500 tracking-wider">Buyer &amp; Seller Demand</div>
               </div>
               <div class="px-4 py-2 bg-white border border-slate-200 rounded-2xl text-center">
                 <div class="font-mono text-xl font-semibold text-slate-900">Premium</div>
-                <div class="text-[10px] text-slate-500 tracking-wider">Neighborhoods in 602</div>
+                <div class="text-xs text-slate-500 tracking-wider">Neighborhoods in 602</div>
               </div>
             </div>
           </div>
@@ -402,7 +404,7 @@ const heroImage =
               </div>
               <div>
                 <span class="font-display text-lg font-semibold tracking-tight">Casa</span>
-                <span class="text-[10px] font-mono text-slate-400 tracking-[3px] block -mt-0.5">.COM</span>
+                <span class="text-xs font-mono text-slate-400 tracking-[3px] block -mt-0.5">.COM</span>
               </div>
             </div>
             <p class="text-slate-500 text-sm leading-relaxed mt-4">
@@ -412,12 +414,12 @@ const heroImage =
           </div>
 
           <div class="mt-8 pt-6 border-t border-slate-100">
-            <p class="text-[11px] text-slate-400 leading-relaxed">
+            <p class="text-xs text-slate-400 leading-relaxed">
               This website is for demonstration and informational purposes only. It does not constitute an offer of services,
               a commitment to deploy, or a guarantee of outcomes. All statistics, projections, and references to specific
               technologies are based on publicly available information as of the date shown and are subject to change.
             </p>
-            <div class="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-[11px] text-slate-400">
+            <div class="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-slate-400">
               <span>&copy; 602Casa.com &mdash; Premium domain asset.</span>
               <span class="hidden sm:inline">&bull;</span>
               <span>Registered with Cloudflare</span>
@@ -440,8 +442,10 @@ const heroImage =
           <div class="text-xs text-slate-500 mt-0.5">602Casa.com &bull; Confidential inquiry</div>
         </div>
         <button
+          type="button"
+          aria-label="Close offer form"
           onclick="document.getElementById('offer-modal').close()"
-          class="text-slate-400 hover:text-slate-600 w-9 h-9 flex items-center justify-center text-3xl leading-none"
+          class="text-slate-400 hover:text-slate-600 w-12 h-12 flex items-center justify-center text-3xl leading-none"
         >
           &times;
         </button>
@@ -515,7 +519,7 @@ const heroImage =
               class="w-full border border-slate-300 focus:border-slate-900 rounded-2xl pl-9 pr-5 py-3 text-sm font-mono outline-none transition-colors"
             />
           </div>
-          <div class="text-[10px] text-slate-500 mt-1.5 px-1">All serious offers will be carefully considered.</div>
+          <div class="text-xs text-slate-500 mt-1.5 px-1">All serious offers will be carefully considered.</div>
         </div>
 
         <div>
