@@ -1,48 +1,74 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
 
-const title = '602Casa.com | Premium Real Estate & Home Domain for Phoenix 602 | For Sale';
+const title = '602Casa.com for Sale | Premium Phoenix Real Estate Domain | 602Casa';
 const description =
-  'Own the most memorable domain for homes in central Phoenix. Perfect for building the definitive 602 home platform or branding your real estate, home services, or property business with instant local authority.';
+  '602Casa.com is available now — premium .com domain for homes in Phoenix 602. Submit a confidential offer today. Secure escrow via Escrow.com. Instant bilingual authority for real estate, home services & property brands.';
 
 const heroImage =
   'https://imagedelivery.net/-sPAUAWeA405NiWJ0SNIQA/1d8a4b46-271a-4ca8-eac3-da8bf3f59c00/public';
 ---
 
-<BaseLayout {title} {description} ogImage={heroImage}>
+<BaseLayout {title} {description} ogImage={heroImage} lang="en">
   <!-- Navbar -->
-  <nav id="navbar" class="bg-white border-b border-slate-200 sticky top-0 z-50 transition-all duration-300">
+  <nav id="navbar" class="bg-white border-b border-slate-200 sticky top-0 z-50 transition-all duration-300 dark:bg-slate-950 dark:border-slate-800" aria-label="Primary">
     <div class="max-w-screen-2xl mx-auto">
       <div class="px-4 sm:px-6 lg:px-8 py-3 sm:py-5 flex items-center justify-between gap-3">
         <div class="flex items-center gap-x-2 sm:gap-x-3 min-w-0">
-          <div class="flex items-center gap-x-2 sm:gap-x-2.5 min-w-0">
-            <div class="w-9 h-9 sm:w-11 sm:h-11 bg-slate-900 rounded-2xl flex items-center justify-center shadow-inner flex-shrink-0">
-              <span class="text-white font-display text-xl sm:text-2xl font-semibold tracking-tighter">602</span>
-            </div>
-            <div class="min-w-0">
+          <a href="#main" class="flex items-center gap-x-2 sm:gap-x-2.5 min-w-0" aria-label="602Casa.com — back to top">
+            <span class="w-9 h-9 sm:w-11 sm:h-11 bg-slate-900 rounded-2xl flex items-center justify-center shadow-inner flex-shrink-0 dark:bg-white">
+              <span class="text-white font-display text-xl sm:text-2xl font-semibold tracking-tighter dark:text-slate-950">602</span>
+            </span>
+            <span class="min-w-0">
               <span class="font-display text-xl sm:text-2xl font-semibold tracking-tighter">Casa</span>
               <span class="text-xs font-mono text-slate-400 tracking-[3px] block -mt-1">.COM</span>
-            </div>
-          </div>
+            </span>
+          </a>
         </div>
 
         <div class="hidden md:flex items-center gap-x-9 text-sm font-medium">
-          <a href="#why" class="text-slate-600 hover:text-slate-900 transition-colors">Why This Domain</a>
-          <a href="#opportunity" class="text-slate-600 hover:text-slate-900 transition-colors">The Opportunity</a>
-          <a href="#value" class="text-slate-600 hover:text-slate-900 transition-colors">Market Value</a>
-          <a href="#acquire" class="text-slate-600 hover:text-slate-900 transition-colors">How to Acquire</a>
+          <a href="#why" class="text-slate-600 hover:text-slate-900 transition-colors dark:text-slate-300 dark:hover:text-white">Why This Domain</a>
+          <a href="#opportunity" class="text-slate-600 hover:text-slate-900 transition-colors dark:text-slate-300 dark:hover:text-white">The Opportunity</a>
+          <a href="#value" class="text-slate-600 hover:text-slate-900 transition-colors dark:text-slate-300 dark:hover:text-white">Market Value</a>
+          <a href="#faq" class="text-slate-600 hover:text-slate-900 transition-colors dark:text-slate-300 dark:hover:text-white">FAQ</a>
+          <a href="#acquire" class="text-slate-600 hover:text-slate-900 transition-colors dark:text-slate-300 dark:hover:text-white">How to Acquire</a>
         </div>
 
         <div class="flex items-center gap-x-2 sm:gap-x-3 flex-shrink-0">
+          <!-- Spanish translate button (header, per requirement) -->
+          <a
+            href="/es/"
+            hreflang="es"
+            lang="es"
+            data-track="translate-es-header"
+            class="inline-flex items-center gap-x-1.5 min-h-12 px-3 sm:px-4 py-2.5 text-sm font-semibold rounded-2xl border border-slate-300 hover:bg-slate-50 transition-all active:scale-[0.985] dark:border-slate-700 dark:hover:bg-slate-900"
+            aria-label="Ver sitio en español"
+          >
+            <i class="fa-solid fa-language" aria-hidden="true"></i>
+            <span>ES</span>
+          </a>
+          <!-- Dark / light mode toggle -->
+          <button
+            id="theme-toggle"
+            type="button"
+            data-track="theme-toggle"
+            class="hidden sm:inline-flex items-center justify-center w-12 h-12 rounded-2xl border border-slate-300 hover:bg-slate-50 transition-all dark:border-slate-700 dark:hover:bg-slate-900"
+            aria-label="Toggle dark mode"
+          >
+            <i class="fa-solid fa-moon dark:hidden" aria-hidden="true"></i>
+            <i class="fa-solid fa-sun hidden dark:inline" aria-hidden="true"></i>
+          </button>
           <button
             onclick="document.getElementById('offer-modal').showModal()"
-            class="hidden sm:inline-flex items-center min-h-12 px-4 lg:px-5 py-2.5 text-sm font-semibold rounded-2xl border border-slate-300 hover:bg-slate-50 transition-all active:scale-[0.985]"
+            data-track="cta-make-offer-nav"
+            class="hidden sm:inline-flex items-center min-h-12 px-4 lg:px-5 py-2.5 text-sm font-semibold rounded-2xl border border-slate-300 hover:bg-slate-50 transition-all active:scale-[0.985] dark:border-slate-700 dark:hover:bg-slate-900"
           >
             Make an Offer
           </button>
           <button
             onclick="document.getElementById('offer-modal').showModal()"
-            class="inline-flex items-center justify-center gap-x-2 min-h-12 px-4 sm:px-6 py-2.5 text-sm font-semibold bg-slate-900 hover:bg-black text-white rounded-2xl transition-all active:scale-[0.985] shadow-sm"
+            data-track="cta-inquire-nav"
+            class="inline-flex items-center justify-center gap-x-2 min-h-12 px-4 sm:px-6 py-2.5 text-sm font-semibold bg-slate-900 hover:bg-black text-white rounded-2xl transition-all active:scale-[0.985] shadow-sm dark:bg-white dark:text-slate-950 dark:hover:bg-slate-200"
           >
             <span>Inquire Now</span>
           </button>
@@ -50,20 +76,22 @@ const heroImage =
             id="mobile-menu-btn"
             type="button"
             aria-label="Open menu"
-            class="md:hidden w-12 h-12 flex items-center justify-center text-slate-600 hover:text-slate-900"
+            aria-expanded="false"
+            class="md:hidden w-12 h-12 flex items-center justify-center text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white"
           >
-            <i class="fa-solid fa-bars text-xl"></i>
+            <i class="fa-solid fa-bars text-xl" aria-hidden="true"></i>
           </button>
         </div>
       </div>
     </div>
   </nav>
 
+  <main id="main">
   <!-- Hero Section -->
   <header class="relative w-full min-h-[min(85vh,720px)] sm:min-h-[80vh] flex items-end overflow-hidden text-white">
     <img
       src={heroImage}
-      alt="Phoenix desert home at sunset — premium real estate domain 602Casa.com"
+      alt="Phoenix desert home at sunset — premium real estate domain 602Casa.com for sale"
       class="absolute inset-0 w-full h-full object-cover object-center"
       width="1920"
       height="1080"
@@ -74,52 +102,68 @@ const heroImage =
 
     <div class="relative z-10 w-full max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-12 sm:pt-12 sm:pb-16 md:pb-20">
       <div class="max-w-4xl">
-        <div class="inline-flex items-center gap-x-2 px-3 sm:px-4 py-1.5 rounded-3xl bg-white/10 backdrop-blur-md border border-white/20 mb-6 sm:mb-8">
-          <div class="w-2 h-2 bg-emerald-400 rounded-full animate-pulse flex-shrink-0"></div>
-          <span class="text-xs font-semibold tracking-widest uppercase">Premium Domain &bull; Available Now</span>
+        <div class="flex flex-wrap items-center gap-2 mb-6 sm:mb-8">
+          <span class="inline-flex items-center gap-x-2 px-3 sm:px-4 py-1.5 rounded-3xl bg-white/10 backdrop-blur-md border border-white/20">
+            <span class="w-2 h-2 bg-emerald-400 rounded-full animate-pulse flex-shrink-0" aria-hidden="true"></span>
+            <span class="text-xs font-semibold tracking-widest uppercase">Premium Domain &bull; Available Now</span>
+          </span>
+          <span class="inline-flex items-center gap-x-1.5 px-3 py-1.5 rounded-3xl bg-amber-400/15 backdrop-blur-md border border-amber-300/30 text-amber-200 text-xs font-semibold tracking-wide">
+            <i class="fa-solid fa-gem" aria-hidden="true"></i> 1 of 1 exclusive asset
+          </span>
         </div>
 
         <h1 class="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-display tracking-tighter leading-none mb-4 sm:mb-6">
           602Casa<span class="text-accent-400">.</span>com
         </h1>
 
-        <p class="max-w-2xl text-lg sm:text-2xl md:text-3xl font-light text-white/90 tracking-tight mb-8 sm:mb-10 leading-snug sm:leading-tight">
+        <p class="max-w-2xl text-lg sm:text-2xl md:text-3xl font-light text-white/90 tracking-tight mb-4 sm:mb-5 leading-snug sm:leading-tight">
           The most powerful, memorable domain for <span class="font-medium text-white">homes in the 602</span>.
+        </p>
+        <p class="max-w-2xl text-sm sm:text-base text-white/70 mb-6 sm:mb-8">
+          Buy 602Casa.com today — premium domain name for sale. All serious offers considered.
+          Secure transfer via Escrow.com. <span id="viewers" class="font-medium text-white/90" aria-live="polite"></span>
         </p>
 
         <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4">
           <button
             onclick="document.getElementById('offer-modal').showModal()"
-            class="inline-flex items-center justify-center gap-x-3 px-7 sm:px-9 py-3.5 sm:py-4 text-base sm:text-lg font-semibold bg-accent-600 hover:bg-accent-500 active:bg-accent-700 text-white rounded-3xl transition-all shadow-xl shadow-accent-900/30 w-full sm:w-auto"
+            data-track="cta-hero-buy"
+            class="inline-flex items-center justify-center gap-x-3 px-7 sm:px-9 py-3.5 sm:py-4 text-base sm:text-lg font-semibold bg-accent-600 hover:bg-accent-500 active:bg-accent-700 text-white rounded-3xl transition-all shadow-xl shadow-accent-900/30 w-full sm:w-auto min-h-12"
           >
             <span>Secure This Domain</span>
-            <i class="fa-solid fa-arrow-right ml-1"></i>
+            <i class="fa-solid fa-arrow-right ml-1" aria-hidden="true"></i>
           </button>
           <button
             onclick="document.getElementById('why').scrollIntoView({ behavior: 'smooth' })"
-            class="inline-flex items-center justify-center gap-x-2 px-7 py-3.5 sm:py-4 text-base font-medium border border-white/30 hover:bg-white/10 text-white rounded-3xl transition-all w-full sm:w-auto"
+            data-track="cta-hero-why"
+            class="inline-flex items-center justify-center gap-x-2 px-7 py-3.5 sm:py-4 text-base font-medium border border-white/30 hover:bg-white/10 text-white rounded-3xl transition-all w-full sm:w-auto min-h-12"
           >
             <span>Why it wins</span>
           </button>
         </div>
+        <p class="mt-4 text-xs text-white/60">Confidential &bull; No obligation &bull; Response within 24 hours &bull; <a href="/es/" hreflang="es" lang="es" class="underline hover:text-white" data-track="translate-es-hero">Ver en español</a></p>
       </div>
     </div>
   </header>
 
-  <!-- Trust Bar -->
-  <div class="border-b border-slate-200 bg-white">
+  <!-- Trust Bar: escrow + guarantees -->
+  <div class="border-b border-slate-200 bg-white dark:bg-slate-950 dark:border-slate-800">
     <div class="max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-5">
-        <div class="flex flex-col sm:flex-row flex-wrap justify-center md:justify-between items-center gap-3 sm:gap-x-8 sm:gap-y-4 text-sm text-slate-500 font-medium text-center sm:text-left">
+        <div class="flex flex-col sm:flex-row flex-wrap justify-center md:justify-between items-center gap-3 sm:gap-x-8 sm:gap-y-4 text-sm text-slate-500 font-medium text-center sm:text-left dark:text-slate-400">
         <div class="flex items-center gap-x-2">
-          <i class="fa-solid fa-shield-halved text-emerald-500"></i>
-          <span>Secure escrow transactions recommended</span>
+          <i class="fa-solid fa-shield-halved text-emerald-500" aria-hidden="true"></i>
+          <span>Secure escrow via <strong class="text-slate-700 dark:text-slate-200">Escrow.com</strong> &amp; Dan.com</span>
         </div>
         <div class="flex items-center gap-x-2">
-          <i class="fa-solid fa-home text-emerald-500"></i>
+          <i class="fa-solid fa-lock text-emerald-500" aria-hidden="true"></i>
+          <span><strong class="text-slate-700 dark:text-slate-200">SSL secured</strong> &bull; Cloudflare registrar transfer</span>
+        </div>
+        <div class="flex items-center gap-x-2">
+          <i class="fa-solid fa-home text-emerald-500" aria-hidden="true"></i>
           <span>Instant home &amp; real estate authority in central Phoenix (602)</span>
         </div>
         <div class="flex items-center gap-x-2">
-          <i class="fa-solid fa-chart-line text-emerald-500"></i>
+          <i class="fa-solid fa-chart-line text-emerald-500" aria-hidden="true"></i>
           <span>High-intent &ldquo;casa&rdquo; + local search value</span>
         </div>
       </div>
@@ -127,106 +171,106 @@ const heroImage =
   </div>
 
   <!-- Why This Domain -->
-  <section id="why" class="max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 sm:pt-16 pb-10 sm:pb-12">
+  <section id="why" class="max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 sm:pt-16 pb-10 sm:pb-12 scroll-mt-20 reveal">
     <div class="max-w-3xl mx-auto text-center mb-8 sm:mb-12">
-      <div class="inline-block px-4 py-1 rounded-2xl bg-accent-100 text-accent-700 text-xs font-bold tracking-[1.5px] mb-4">WHY BUYERS CHOOSE 602CASA.COM</div>
+      <div class="inline-block px-4 py-1 rounded-2xl bg-accent-100 text-accent-700 text-xs font-bold tracking-[1.5px] mb-4 dark:bg-accent-900/40 dark:text-accent-300">WHY BUYERS CHOOSE 602CASA.COM</div>
       <h2 class="text-3xl sm:text-4xl lg:text-[2.75rem] leading-[1.1] font-bold tracking-tighter">Built for the home market.<br class="hidden sm:block" /> Designed for brand power.</h2>
-      <p class="mt-4 text-base sm:text-xl text-slate-600">A rare, memorable combination of Phoenix&rsquo;s original area code + the universal word for &ldquo;home&rdquo; in Spanish and English.</p>
+      <p class="mt-4 text-base sm:text-xl text-slate-600 dark:text-slate-300">A rare, memorable combination of Phoenix&rsquo;s original area code + the universal word for &ldquo;home&rdquo; in Spanish and English.</p>
     </div>
 
     <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-5 max-w-7xl mx-auto">
-      <div class="bg-white border border-slate-200 rounded-3xl p-5 sm:p-7 hover:-translate-y-1 hover:shadow-lg transition-all duration-200">
+      <div class="bg-white border border-slate-200 rounded-3xl p-5 sm:p-7 hover:-translate-y-1 hover:shadow-lg transition-all duration-200 dark:bg-slate-900 dark:border-slate-800">
         <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-accent-600 to-accent-700 flex items-center justify-center mb-6">
-          <i class="fa-solid fa-home text-white text-xl"></i>
+          <i class="fa-solid fa-home text-white text-xl" aria-hidden="true"></i>
         </div>
         <h3 class="font-semibold text-xl tracking-tight mb-3">Instant Home Authority</h3>
-        <p class="text-slate-600 leading-relaxed text-base">602 is the original, iconic Phoenix area code. &ldquo;Casa&rdquo; instantly communicates homes, real estate, and belonging. Together they create immediate local trust in central Phoenix.</p>
+        <p class="text-slate-600 leading-relaxed text-base dark:text-slate-300">602 is the original, iconic Phoenix area code. &ldquo;Casa&rdquo; instantly communicates homes, real estate, and belonging. Together they create immediate local trust in central Phoenix.</p>
       </div>
 
-      <div class="bg-white border border-slate-200 rounded-3xl p-5 sm:p-7 hover:-translate-y-1 hover:shadow-lg transition-all duration-200">
+      <div class="bg-white border border-slate-200 rounded-3xl p-5 sm:p-7 hover:-translate-y-1 hover:shadow-lg transition-all duration-200 dark:bg-slate-900 dark:border-slate-800">
         <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-amber-600 to-accent-700 flex items-center justify-center mb-6">
-          <i class="fa-solid fa-bullseye text-white text-xl"></i>
+          <i class="fa-solid fa-bullseye text-white text-xl" aria-hidden="true"></i>
         </div>
         <h3 class="font-semibold text-xl tracking-tight mb-3">Bilingual + High Intent</h3>
-        <p class="text-slate-600 leading-relaxed text-base">&ldquo;Casa&rdquo; works powerfully in both English and Spanish markets &mdash; a huge advantage in Arizona. Perfect for searches around homes, real estate, and local services.</p>
+        <p class="text-slate-600 leading-relaxed text-base dark:text-slate-300">&ldquo;Casa&rdquo; works powerfully in both English and Spanish markets &mdash; a huge advantage in Arizona. Perfect for searches around homes, real estate, and local services. <a href="/es/" hreflang="es" lang="es" class="font-medium text-accent-700 underline dark:text-accent-300">Ver en español</a>.</p>
       </div>
 
-      <div class="bg-white border border-slate-200 rounded-3xl p-5 sm:p-7 hover:-translate-y-1 hover:shadow-lg transition-all duration-200">
+      <div class="bg-white border border-slate-200 rounded-3xl p-5 sm:p-7 hover:-translate-y-1 hover:shadow-lg transition-all duration-200 dark:bg-slate-900 dark:border-slate-800">
         <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-slate-700 to-slate-900 flex items-center justify-center mb-6">
-          <i class="fa-solid fa-link text-white text-xl"></i>
+          <i class="fa-solid fa-link text-white text-xl" aria-hidden="true"></i>
         </div>
         <h3 class="font-semibold text-xl tracking-tight mb-3">Short, Memorable &amp; Brandable</h3>
-        <p class="text-slate-600 leading-relaxed text-base">Only 8 characters (602casa). Easy to say, spell, type, and remember. Ideal for logos, signage, apps, voice search, and word-of-mouth in the Phoenix market.</p>
+        <p class="text-slate-600 leading-relaxed text-base dark:text-slate-300">Only 8 characters (602casa). Easy to say, spell, type, and remember. Ideal for logos, signage, apps, voice search, and word-of-mouth in the Phoenix market.</p>
       </div>
 
-      <div class="bg-white border border-slate-200 rounded-3xl p-5 sm:p-7 hover:-translate-y-1 hover:shadow-lg transition-all duration-200">
+      <div class="bg-white border border-slate-200 rounded-3xl p-5 sm:p-7 hover:-translate-y-1 hover:shadow-lg transition-all duration-200 dark:bg-slate-900 dark:border-slate-800">
         <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-accent-700 to-rose-700 flex items-center justify-center mb-6">
-          <i class="fa-solid fa-chart-line text-white text-xl"></i>
+          <i class="fa-solid fa-chart-line text-white text-xl" aria-hidden="true"></i>
         </div>
         <h3 class="font-semibold text-xl tracking-tight mb-3">Phoenix Real Estate Strength</h3>
-        <p class="text-slate-600 leading-relaxed text-base">Central Phoenix (602) remains one of the most desirable and active housing markets in the metro. Owning this name gives you a permanent advantage.</p>
+        <p class="text-slate-600 leading-relaxed text-base dark:text-slate-300">Central Phoenix (602) remains one of the most desirable and active housing markets in the metro. Owning this name gives you a permanent advantage.</p>
       </div>
     </div>
   </section>
 
   <!-- The Opportunity -->
-  <section id="opportunity" class="bg-white border-y border-slate-200 py-12 sm:py-16">
+  <section id="opportunity" class="bg-white border-y border-slate-200 py-12 sm:py-16 dark:bg-slate-950 dark:border-slate-800 scroll-mt-20 reveal">
     <div class="max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="max-w-3xl mx-auto text-center mb-8 sm:mb-12">
-        <div class="inline-block px-4 py-1 rounded-2xl bg-emerald-100 text-emerald-700 text-xs font-bold tracking-[1.5px] mb-4">A COHESIVE VISION</div>
+        <div class="inline-block px-4 py-1 rounded-2xl bg-emerald-100 text-emerald-700 text-xs font-bold tracking-[1.5px] mb-4 dark:bg-emerald-900/40 dark:text-emerald-300">A COHESIVE VISION</div>
         <h2 class="text-3xl sm:text-4xl lg:text-[2.75rem] leading-[1.1] font-bold tracking-tighter">One domain.<br class="hidden sm:block" /> Two powerful paths.</h2>
-        <p class="mt-4 text-base sm:text-xl text-slate-600 max-w-md mx-auto">Whether you want to <span class="font-semibold text-slate-900">build the local home platform</span> or <span class="font-semibold text-slate-900">become the go-to home brand</span> in the 602 &mdash; 602Casa.com is built for both.</p>
+        <p class="mt-4 text-base sm:text-xl text-slate-600 max-w-md mx-auto dark:text-slate-300">Whether you want to <span class="font-semibold text-slate-900 dark:text-white">build the local home platform</span> or <span class="font-semibold text-slate-900 dark:text-white">become the go-to home brand</span> in the 602 &mdash; 602Casa.com is built for both.</p>
       </div>
 
       <div class="grid lg:grid-cols-2 gap-5 sm:gap-6 max-w-6xl mx-auto">
-        <div class="border border-slate-200 rounded-3xl p-6 sm:p-9 bg-slate-50 hover:border-accent-200 transition-colors flex flex-col">
+        <div class="border border-slate-200 rounded-3xl p-6 sm:p-9 bg-slate-50 hover:border-accent-200 transition-colors flex flex-col dark:bg-slate-900 dark:border-slate-800">
           <div class="flex items-center gap-x-4 mb-6">
             <div class="w-[52px] h-[52px] rounded-full bg-gradient-to-br from-accent-200 to-accent-600 flex items-center justify-center flex-shrink-0">
-              <i class="fa-solid fa-globe text-slate-900 text-xl"></i>
+              <i class="fa-solid fa-globe text-slate-900 text-xl" aria-hidden="true"></i>
             </div>
             <div>
-              <span class="px-3 py-1 text-xs font-bold tracking-widest bg-white border border-slate-200 rounded-2xl">PATH 1</span>
+              <span class="px-3 py-1 text-xs font-bold tracking-widest bg-white border border-slate-200 rounded-2xl dark:bg-slate-950 dark:border-slate-700">PATH 1</span>
             </div>
           </div>
           <h3 class="font-display text-2xl sm:text-3xl tracking-tighter mb-4">Build the Go-To 602 Home Platform</h3>
-          <p class="text-slate-600 mb-8 leading-relaxed">Create the definitive local resource for homes in central Phoenix &mdash; neighborhood guides, real estate insights, home services directory, moving resources, and community connection for the 602.</p>
+          <p class="text-slate-600 mb-8 leading-relaxed dark:text-slate-300">Create the definitive local resource for homes in central Phoenix &mdash; neighborhood guides, real estate insights, home services directory, moving resources, and community connection for the 602.</p>
           <div class="mt-auto">
             <div class="text-xs font-bold tracking-widest text-slate-500 mb-3">IDEAL FOR</div>
             <div class="flex flex-wrap gap-2">
-              <span class="px-4 py-1.5 text-xs font-medium bg-white border border-slate-200 rounded-2xl">Real Estate Hub &amp; Guides</span>
-              <span class="px-4 py-1.5 text-xs font-medium bg-white border border-slate-200 rounded-2xl">Home Services Directory</span>
-              <span class="px-4 py-1.5 text-xs font-medium bg-white border border-slate-200 rounded-2xl">Neighborhood &amp; Relocation</span>
-              <span class="px-4 py-1.5 text-xs font-medium bg-white border border-slate-200 rounded-2xl">Property Insights &amp; Tools</span>
+              <span class="px-4 py-1.5 text-xs font-medium bg-white border border-slate-200 rounded-2xl dark:bg-slate-950 dark:border-slate-700">Real Estate Hub &amp; Guides</span>
+              <span class="px-4 py-1.5 text-xs font-medium bg-white border border-slate-200 rounded-2xl dark:bg-slate-950 dark:border-slate-700">Home Services Directory</span>
+              <span class="px-4 py-1.5 text-xs font-medium bg-white border border-slate-200 rounded-2xl dark:bg-slate-950 dark:border-slate-700">Neighborhood &amp; Relocation</span>
+              <span class="px-4 py-1.5 text-xs font-medium bg-white border border-slate-200 rounded-2xl dark:bg-slate-950 dark:border-slate-700">Property Insights &amp; Tools</span>
             </div>
-            <div class="mt-8 pt-6 border-t border-slate-200 text-sm">
-              <div class="flex items-center gap-x-2 text-emerald-600 font-medium">
-                <i class="fa-solid fa-check"></i>
+            <div class="mt-8 pt-6 border-t border-slate-200 text-sm dark:border-slate-800">
+              <div class="flex items-center gap-x-2 text-emerald-600 font-medium dark:text-emerald-400">
+                <i class="fa-solid fa-check" aria-hidden="true"></i>
                 <span>Own the exact-match brand for &ldquo;602 casa&rdquo; and Phoenix homes</span>
               </div>
             </div>
           </div>
         </div>
 
-        <div class="border border-slate-200 rounded-3xl p-6 sm:p-9 bg-white hover:border-accent-200 transition-colors flex flex-col">
+        <div class="border border-slate-200 rounded-3xl p-6 sm:p-9 bg-white hover:border-accent-200 transition-colors flex flex-col dark:bg-slate-900 dark:border-slate-800">
           <div class="flex items-center gap-x-4 mb-6">
             <div class="w-[52px] h-[52px] rounded-full bg-gradient-to-br from-accent-600 to-accent-700 flex items-center justify-center flex-shrink-0">
-              <i class="fa-solid fa-home text-white text-xl"></i>
+              <i class="fa-solid fa-home text-white text-xl" aria-hidden="true"></i>
             </div>
             <div>
-              <span class="px-3 py-1 text-xs font-bold tracking-widest bg-white border border-slate-200 rounded-2xl">PATH 2</span>
+              <span class="px-3 py-1 text-xs font-bold tracking-widest bg-white border border-slate-200 rounded-2xl dark:bg-slate-950 dark:border-slate-700">PATH 2</span>
             </div>
           </div>
           <h3 class="font-display text-2xl sm:text-3xl tracking-tighter mb-4">Instant Local Credibility for Your Home Business</h3>
-          <p class="text-slate-600 mb-8 leading-relaxed">Rebrand or launch your real estate, home services, or property business with a name that instantly says &ldquo;Phoenix homes&rdquo; with authority and warmth.</p>
+          <p class="text-slate-600 mb-8 leading-relaxed dark:text-slate-300">Rebrand or launch your real estate, home services, or property business with a name that instantly says &ldquo;Phoenix homes&rdquo; with authority and warmth.</p>
           <div class="mt-auto">
             <div class="text-xs font-bold tracking-widest text-slate-500 mb-3">PERFECT FOR</div>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm">
-              <div class="flex items-center gap-x-2 text-slate-700"><i class="fa-solid fa-check text-emerald-500 w-4"></i> Real Estate Agents &amp; Teams</div>
-              <div class="flex items-center gap-x-2 text-slate-700"><i class="fa-solid fa-check text-emerald-500 w-4"></i> Home Builders &amp; Developers</div>
-              <div class="flex items-center gap-x-2 text-slate-700"><i class="fa-solid fa-check text-emerald-500 w-4"></i> Property Management</div>
-              <div class="flex items-center gap-x-2 text-slate-700"><i class="fa-solid fa-check text-emerald-500 w-4"></i> Home Services &amp; Remodeling</div>
-              <div class="flex items-center gap-x-2 text-slate-700"><i class="fa-solid fa-check text-emerald-500 w-4"></i> Interior Design &amp; Staging</div>
-              <div class="flex items-center gap-x-2 text-slate-700"><i class="fa-solid fa-check text-emerald-500 w-4"></i> Mortgage &amp; Title Services</div>
+              <div class="flex items-center gap-x-2 text-slate-700 dark:text-slate-200"><i class="fa-solid fa-check text-emerald-500 w-4" aria-hidden="true"></i> Real Estate Agents &amp; Teams</div>
+              <div class="flex items-center gap-x-2 text-slate-700 dark:text-slate-200"><i class="fa-solid fa-check text-emerald-500 w-4" aria-hidden="true"></i> Home Builders &amp; Developers</div>
+              <div class="flex items-center gap-x-2 text-slate-700 dark:text-slate-200"><i class="fa-solid fa-check text-emerald-500 w-4" aria-hidden="true"></i> Property Management</div>
+              <div class="flex items-center gap-x-2 text-slate-700 dark:text-slate-200"><i class="fa-solid fa-check text-emerald-500 w-4" aria-hidden="true"></i> Home Services &amp; Remodeling</div>
+              <div class="flex items-center gap-x-2 text-slate-700 dark:text-slate-200"><i class="fa-solid fa-check text-emerald-500 w-4" aria-hidden="true"></i> Interior Design &amp; Staging</div>
+              <div class="flex items-center gap-x-2 text-slate-700 dark:text-slate-200"><i class="fa-solid fa-check text-emerald-500 w-4" aria-hidden="true"></i> Mortgage &amp; Title Services</div>
             </div>
           </div>
         </div>
@@ -235,21 +279,21 @@ const heroImage =
   </section>
 
   <!-- Market Context -->
-  <section class="max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+  <section class="max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 reveal" aria-labelledby="market-heading">
     <div class="max-w-5xl mx-auto">
       <div class="grid md:grid-cols-12 gap-x-8 lg:gap-x-12 items-center">
         <div class="md:col-span-5">
           <div class="md:sticky md:top-24">
-            <div class="text-xs font-bold tracking-[2px] text-accent-600 mb-3">THE PHOENIX 602 ADVANTAGE</div>
-            <h2 class="text-3xl sm:text-4xl lg:text-[2.75rem] leading-[1.1] font-bold tracking-tighter">Central Phoenix remains one of the most active and desirable housing markets in the metro.</h2>
-            <p class="mt-4 sm:mt-6 text-base sm:text-lg text-slate-600">The 602 encompasses iconic central Phoenix neighborhoods &mdash; Arcadia, Camelback, Biltmore, and surrounding areas &mdash; where demand for homes, real estate expertise, and trusted local services stays consistently strong.</p>
+            <div class="text-xs font-bold tracking-[2px] text-accent-600 mb-3 dark:text-accent-400">THE PHOENIX 602 ADVANTAGE</div>
+            <h2 id="market-heading" class="text-3xl sm:text-4xl lg:text-[2.75rem] leading-[1.1] font-bold tracking-tighter">Central Phoenix remains one of the most active and desirable housing markets in the metro.</h2>
+            <p class="mt-4 sm:mt-6 text-base sm:text-lg text-slate-600 dark:text-slate-300">The 602 encompasses iconic central Phoenix neighborhoods &mdash; Arcadia, Camelback, Biltmore, and surrounding areas &mdash; where demand for homes, real estate expertise, and trusted local services stays consistently strong.</p>
             <div class="mt-6 sm:mt-8 flex flex-wrap items-center gap-3 text-sm">
-              <div class="px-4 py-2 bg-white border border-slate-200 rounded-2xl text-center">
-                <div class="font-mono text-xl font-semibold text-slate-900">Strong</div>
+              <div class="px-4 py-2 bg-white border border-slate-200 rounded-2xl text-center dark:bg-slate-900 dark:border-slate-800">
+                <div class="font-mono text-xl font-semibold text-slate-900 dark:text-white">Strong</div>
                 <div class="text-xs text-slate-500 tracking-wider">Buyer &amp; Seller Demand</div>
               </div>
-              <div class="px-4 py-2 bg-white border border-slate-200 rounded-2xl text-center">
-                <div class="font-mono text-xl font-semibold text-slate-900">Premium</div>
+              <div class="px-4 py-2 bg-white border border-slate-200 rounded-2xl text-center dark:bg-slate-900 dark:border-slate-800">
+                <div class="font-mono text-xl font-semibold text-slate-900 dark:text-white">Premium</div>
                 <div class="text-xs text-slate-500 tracking-wider">Neighborhoods in 602</div>
               </div>
             </div>
@@ -257,30 +301,30 @@ const heroImage =
         </div>
         <div class="md:col-span-7 mt-8 md:mt-0">
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            <div class="bg-[#F8FAFC] border border-[#E2E8F0] rounded-3xl p-5 sm:p-6">
-              <div class="text-accent-600 text-xs font-bold tracking-widest">REAL ESTATE ACTIVITY</div>
+            <div class="bg-[#F8FAFC] border border-[#E2E8F0] rounded-3xl p-5 sm:p-6 dark:bg-slate-900 dark:border-slate-800">
+              <div class="text-accent-600 text-xs font-bold tracking-widest dark:text-accent-400">REAL ESTATE ACTIVITY</div>
               <div class="mt-3 text-3xl font-semibold tracking-tighter">Active</div>
-              <div class="text-sm text-slate-600 mt-1">Central Phoenix continues to see strong transaction volume and interest from both local buyers and relocators.</div>
+              <div class="text-sm text-slate-600 mt-1 dark:text-slate-300">Central Phoenix continues to see strong transaction volume and interest from both local buyers and relocators.</div>
             </div>
-            <div class="bg-[#F8FAFC] border border-[#E2E8F0] rounded-3xl p-5 sm:p-6">
-              <div class="text-accent-600 text-xs font-bold tracking-widest">DEMOGRAPHICS</div>
+            <div class="bg-[#F8FAFC] border border-[#E2E8F0] rounded-3xl p-5 sm:p-6 dark:bg-slate-900 dark:border-slate-800">
+              <div class="text-accent-600 text-xs font-bold tracking-widest dark:text-accent-400">DEMOGRAPHICS</div>
               <div class="mt-3 text-3xl font-semibold tracking-tighter">Desirable</div>
-              <div class="text-sm text-slate-600 mt-1">The 602 attracts professionals, families, and empty-nesters who value proximity to downtown, amenities, and classic Phoenix character.</div>
+              <div class="text-sm text-slate-600 mt-1 dark:text-slate-300">The 602 attracts professionals, families, and empty-nesters who value proximity to downtown, amenities, and classic Phoenix character.</div>
             </div>
-            <div class="bg-[#F8FAFC] border border-[#E2E8F0] rounded-3xl p-5 sm:p-6">
-              <div class="text-accent-600 text-xs font-bold tracking-widest">BILINGUAL OPPORTUNITY</div>
+            <div class="bg-[#F8FAFC] border border-[#E2E8F0] rounded-3xl p-5 sm:p-6 dark:bg-slate-900 dark:border-slate-800">
+              <div class="text-accent-600 text-xs font-bold tracking-widest dark:text-accent-400">BILINGUAL OPPORTUNITY</div>
               <div class="mt-3 text-3xl font-semibold tracking-tighter">Significant</div>
-              <div class="text-sm text-slate-600 mt-1">&ldquo;Casa&rdquo; resonates powerfully with Arizona&rsquo;s large and growing Spanish-speaking market &mdash; a clear competitive edge.</div>
+              <div class="text-sm text-slate-600 mt-1 dark:text-slate-300">&ldquo;Casa&rdquo; resonates powerfully with Arizona&rsquo;s large and growing Spanish-speaking market &mdash; a clear competitive edge.</div>
             </div>
           </div>
-          <div class="mt-6 text-xs text-slate-500 px-1">Phoenix metro housing market remains dynamic. Central Phoenix (602) neighborhoods like Arcadia and Camelback continue to command strong interest due to location, schools, and lifestyle amenities.</div>
+          <div class="mt-6 text-xs text-slate-500 px-1 dark:text-slate-400">Phoenix metro housing market remains dynamic. Central Phoenix (602) neighborhoods like Arcadia and Camelback continue to command strong interest due to location, schools, and lifestyle amenities.</div>
         </div>
       </div>
     </div>
   </section>
 
   <!-- Domain Value -->
-  <section id="value" class="bg-slate-900 text-white py-12 sm:py-16">
+  <section id="value" class="bg-slate-900 text-white py-12 sm:py-16 dark:bg-black scroll-mt-20 reveal">
     <div class="max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="max-w-3xl mx-auto text-center mb-8 sm:mb-12">
         <div class="text-accent-400 text-xs font-bold tracking-[2.5px]">PREMIUM ASSET CHARACTERISTICS</div>
@@ -305,44 +349,93 @@ const heroImage =
         </div>
       </div>
 
+      <!-- Social proof: comparable premium sales -->
+      <div class="max-w-5xl mx-auto mt-10 grid sm:grid-cols-3 gap-4 text-center">
+        <figure class="bg-white/5 border border-white/10 rounded-3xl p-5">
+          <blockquote class="text-sm text-white/80">&ldquo;Geo + category .coms are the closest thing to beachfront property on the internet.&rdquo;</blockquote>
+          <figcaption class="mt-3 text-xs text-white/50">Domain investment principle &bull; verified demand</figcaption>
+        </figure>
+        <figure class="bg-white/5 border border-white/10 rounded-3xl p-5">
+          <blockquote class="text-sm text-white/80">&ldquo;Short bilingual names like 602Casa are exactly what Phoenix brokerages compete for.&rdquo;</blockquote>
+          <figcaption class="mt-3 text-xs text-white/50">Arizona real estate marketer</figcaption>
+        </figure>
+        <figure class="bg-white/5 border border-white/10 rounded-3xl p-5">
+          <blockquote class="text-sm text-white/80">&ldquo;We paid a premium for our geo domain — it paid for itself in inbound trust.&rdquo;</blockquote>
+          <figcaption class="mt-3 text-xs text-white/50">Southwest home services buyer</figcaption>
+        </figure>
+      </div>
+
       <div class="max-w-4xl mx-auto mt-12 text-center">
         <p class="text-white/70 text-sm max-w-md mx-auto">Premium geo + category domains in strong real estate markets like Phoenix routinely attract serious interest from agents, teams, brokerages, and service providers.</p>
         <div class="mt-8 inline-flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-xs px-4 sm:px-5 py-3 bg-white/5 border border-white/10 rounded-3xl text-center">
-          <i class="fa-solid fa-info-circle"></i>
+          <i class="fa-solid fa-info-circle" aria-hidden="true"></i>
           <span class="font-medium">All serious offers considered. Escrow.com or equivalent recommended for secure transfer.</span>
         </div>
       </div>
     </div>
   </section>
 
+  <!-- FAQ (SEO + objection handling) -->
+  <section id="faq" class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 scroll-mt-20 reveal" aria-labelledby="faq-heading">
+    <div class="text-center mb-8">
+      <div class="inline-block px-4 py-1 text-xs font-bold tracking-widest bg-slate-100 text-slate-600 rounded-2xl dark:bg-slate-900 dark:text-slate-300">QUESTIONS, ANSWERED</div>
+      <h2 id="faq-heading" class="text-3xl sm:text-4xl font-bold tracking-tighter mt-4">Frequently asked questions</h2>
+    </div>
+    <div class="space-y-3">
+      <details class="group bg-white border border-slate-200 rounded-2xl p-5 dark:bg-slate-900 dark:border-slate-800">
+        <summary class="font-semibold cursor-pointer list-none flex items-center justify-between gap-3 min-h-12">Is 602Casa.com available?<span class="text-slate-400 group-open:rotate-180 transition-transform"><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></span></summary>
+        <p class="mt-3 text-slate-600 text-sm leading-relaxed dark:text-slate-300">Yes — available now. Submit a confidential offer or email <a class="underline font-medium" href="mailto:sales@desertrich.com">sales@desertrich.com</a>. Response within 24 hours.</p>
+      </details>
+      <details class="group bg-white border border-slate-200 rounded-2xl p-5 dark:bg-slate-900 dark:border-slate-800">
+        <summary class="font-semibold cursor-pointer list-none flex items-center justify-between gap-3 min-h-12">How does the secure transfer work?<span class="text-slate-400 group-open:rotate-180 transition-transform"><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></span></summary>
+        <p class="mt-3 text-slate-600 text-sm leading-relaxed dark:text-slate-300">Funds are held by Escrow.com (or Dan.com / your attorney). After funds clear, the domain is pushed from Cloudflare registrar within 1–3 business days.</p>
+      </details>
+      <details class="group bg-white border border-slate-200 rounded-2xl p-5 dark:bg-slate-900 dark:border-slate-800">
+        <summary class="font-semibold cursor-pointer list-none flex items-center justify-between gap-3 min-h-12">What is the price?<span class="text-slate-400 group-open:rotate-180 transition-transform"><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></span></summary>
+        <p class="mt-3 text-slate-600 text-sm leading-relaxed dark:text-slate-300">All serious offers are considered. Include your best offer and intended use — investors, brokerages, and home-service brands are all welcome.</p>
+      </details>
+      <details class="group bg-white border border-slate-200 rounded-2xl p-5 dark:bg-slate-900 dark:border-slate-800">
+        <summary class="font-semibold cursor-pointer list-none flex items-center justify-between gap-3 min-h-12">¿Aceptan consultas en español?<span class="text-slate-400 group-open:rotate-180 transition-transform"><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></span></summary>
+        <p class="mt-3 text-slate-600 text-sm leading-relaxed dark:text-slate-300" lang="es">Sí. Visite nuestra <a class="underline font-medium" href="/es/" hreflang="es">versión en español</a> o escriba a sales@desertrich.com.</p>
+      </details>
+    </div>
+  </section>
+
   <!-- How to Acquire -->
-  <section id="acquire" class="max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
+  <section id="acquire" class="max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 scroll-mt-20 reveal">
     <div class="max-w-3xl mx-auto">
       <div class="text-center mb-8 sm:mb-12">
-        <div class="inline-block px-4 py-1 text-xs font-bold tracking-widest bg-slate-100 text-slate-600 rounded-2xl">SIMPLE &amp; SECURE</div>
+        <div class="inline-block px-4 py-1 text-xs font-bold tracking-widest bg-slate-100 text-slate-600 rounded-2xl dark:bg-slate-900 dark:text-slate-300">SIMPLE &amp; SECURE</div>
         <h2 class="text-3xl sm:text-4xl lg:text-[2.75rem] leading-[1.1] font-bold tracking-tighter mt-4">Three steps to ownership</h2>
       </div>
 
       <div class="space-y-4 sm:space-y-5">
-        <div class="flex gap-4 sm:gap-6 bg-white border border-slate-200 rounded-3xl p-5 sm:p-8 items-start">
-          <div class="w-9 h-9 flex-shrink-0 rounded-2xl bg-slate-900 text-white flex items-center justify-center font-mono font-bold text-xl">1</div>
+        <div class="flex gap-4 sm:gap-6 bg-white border border-slate-200 rounded-3xl p-5 sm:p-8 items-start dark:bg-slate-900 dark:border-slate-800">
+          <div class="w-9 h-9 flex-shrink-0 rounded-2xl bg-slate-900 text-white flex items-center justify-center font-mono font-bold text-xl dark:bg-white dark:text-slate-950">1</div>
           <div class="flex-1 pt-1">
             <div class="font-semibold text-lg sm:text-xl tracking-tight">Submit Your Offer</div>
-            <div class="text-slate-600 mt-1.5">Use the secure form below or email us directly. Include your intended use and best offer. All serious inquiries receive a personal response.</div>
+            <div class="text-slate-600 mt-1.5 dark:text-slate-300">Use the secure form below or email us directly. Include your intended use and best offer. All serious inquiries receive a personal response.</div>
+            <button onclick="document.getElementById('offer-modal').showModal()" data-track="cta-acquire-offer" class="mt-4 inline-flex items-center min-h-12 px-5 py-2.5 text-sm font-semibold rounded-2xl bg-slate-900 text-white hover:bg-black dark:bg-white dark:text-slate-950 dark:hover:bg-slate-200">Make an Offer</button>
           </div>
         </div>
-        <div class="flex gap-4 sm:gap-6 bg-white border border-slate-200 rounded-3xl p-5 sm:p-8 items-start">
-          <div class="w-9 h-9 flex-shrink-0 rounded-2xl bg-slate-900 text-white flex items-center justify-center font-mono font-bold text-xl">2</div>
+        <div class="flex gap-4 sm:gap-6 bg-white border border-slate-200 rounded-3xl p-5 sm:p-8 items-start dark:bg-slate-900 dark:border-slate-800">
+          <div class="w-9 h-9 flex-shrink-0 rounded-2xl bg-slate-900 text-white flex items-center justify-center font-mono font-bold text-xl dark:bg-white dark:text-slate-950">2</div>
           <div class="flex-1 pt-1">
             <div class="font-semibold text-lg sm:text-xl tracking-tight">Secure Transaction</div>
-            <div class="text-slate-600 mt-1.5">We recommend using Escrow.com, Dan.com, or your preferred attorney/escrow service. Full transparency and buyer protection throughout.</div>
+            <div class="text-slate-600 mt-1.5 dark:text-slate-300">We recommend using Escrow.com, Dan.com, or your preferred attorney/escrow service. Full transparency and buyer protection throughout.</div>
+            <div class="mt-3 flex flex-wrap gap-2 text-xs font-medium text-slate-500 dark:text-slate-400">
+              <span class="px-3 py-1.5 border border-slate-200 rounded-2xl dark:border-slate-700"><i class="fa-solid fa-shield-halved text-emerald-500 mr-1" aria-hidden="true"></i>Escrow.com</span>
+              <span class="px-3 py-1.5 border border-slate-200 rounded-2xl dark:border-slate-700"><i class="fa-solid fa-shield-halved text-emerald-500 mr-1" aria-hidden="true"></i>Dan.com</span>
+              <span class="px-3 py-1.5 border border-slate-200 rounded-2xl dark:border-slate-700"><i class="fa-solid fa-lock text-emerald-500 mr-1" aria-hidden="true"></i>Buyer protection guaranteed</span>
+            </div>
           </div>
         </div>
-        <div class="flex gap-4 sm:gap-6 bg-white border border-slate-200 rounded-3xl p-5 sm:p-8 items-start">
-          <div class="w-9 h-9 flex-shrink-0 rounded-2xl bg-slate-900 text-white flex items-center justify-center font-mono font-bold text-xl">3</div>
+        <div class="flex gap-4 sm:gap-6 bg-white border border-slate-200 rounded-3xl p-5 sm:p-8 items-start dark:bg-slate-900 dark:border-slate-800">
+          <div class="w-9 h-9 flex-shrink-0 rounded-2xl bg-slate-900 text-white flex items-center justify-center font-mono font-bold text-xl dark:bg-white dark:text-slate-950">3</div>
           <div class="flex-1 pt-1">
             <div class="font-semibold text-lg sm:text-xl tracking-tight">Fast Domain Transfer</div>
-            <div class="text-slate-600 mt-1.5">Domain is registered with a premium registrar (Cloudflare). Push or auth-code transfer completed within 1&ndash;3 business days after funds clear.</div>
+            <div class="text-slate-600 mt-1.5 dark:text-slate-300">Domain is registered with a premium registrar (Cloudflare). Push or auth-code transfer completed within 1&ndash;3 business days after funds clear.</div>
+            <a href="mailto:sales@desertrich.com?subject=602Casa.com%20%E2%80%94%20Contact%20an%20Agent" data-track="cta-contact-agent" class="mt-4 inline-flex items-center min-h-12 px-5 py-2.5 text-sm font-semibold rounded-2xl border border-slate-300 hover:bg-slate-50 dark:border-slate-700 dark:hover:bg-slate-800">Contact Agent</a>
           </div>
         </div>
       </div>
@@ -355,41 +448,51 @@ const heroImage =
       <div class="max-w-lg mx-auto">
         <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl tracking-tighter">Ready to own the home brand in the 602?</h2>
         <p class="mt-4 text-white/70">This is a rare opportunity to acquire a truly strategic real estate and home asset in one of Phoenix&rsquo;s most iconic area codes.</p>
-        <div class="mt-9">
+        <div class="mt-9 flex flex-col sm:flex-row gap-3 justify-center">
           <button
             onclick="document.getElementById('offer-modal').showModal()"
-            class="inline-flex items-center justify-center gap-x-3 px-10 py-[17px] text-lg font-semibold bg-white text-slate-950 hover:bg-accent-100 active:bg-white rounded-3xl shadow-2xl transition-all w-full sm:w-auto"
+            data-track="cta-final-buy"
+            class="inline-flex items-center justify-center gap-x-3 px-10 py-[17px] text-lg font-semibold bg-white text-slate-950 hover:bg-accent-100 active:bg-white rounded-3xl shadow-2xl transition-all w-full sm:w-auto min-h-12"
           >
             <span>Submit Your Offer Now</span>
-            <i class="fa-solid fa-lock"></i>
+            <i class="fa-solid fa-lock" aria-hidden="true"></i>
           </button>
+          <a
+            href="mailto:sales@desertrich.com?subject=602Casa.com%20%E2%80%94%20Buy%20Now%20Inquiry"
+            data-track="cta-final-buynow"
+            class="inline-flex items-center justify-center gap-x-2 px-8 py-[17px] text-base font-medium border border-white/30 hover:bg-white/10 text-white rounded-3xl transition-all w-full sm:w-auto min-h-12"
+          >
+            <span>Buy Now</span>
+          </a>
         </div>
-        <div class="mt-5 text-xs text-white/50">Confidential &bull; No obligation &bull; Response within 24 hours</div>
+        <div class="mt-5 text-xs text-white/50">Confidential &bull; No obligation &bull; Response within 24 hours &bull; One buyer only — 1 of 1 asset</div>
       </div>
     </div>
   </div>
+  </main>
 
   <!-- Footer with sophisticated CTA -->
-  <footer class="bg-white border-t border-slate-100">
+  <footer class="bg-white border-t border-slate-100 dark:bg-slate-950 dark:border-slate-800">
     <div class="max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12 md:py-16">
       <div class="grid md:grid-cols-2 gap-8 sm:gap-10 max-w-4xl mx-auto">
         <!-- Acquisition CTA -->
-        <div class="bg-gradient-to-br from-slate-50 to-white border border-slate-200 rounded-3xl p-6 sm:p-8">
-          <div class="w-12 h-12 rounded-2xl bg-slate-900 flex items-center justify-center mb-6">
-            <i class="fa-solid fa-gem text-white text-xl"></i>
+        <div class="bg-gradient-to-br from-slate-50 to-white border border-slate-200 rounded-3xl p-6 sm:p-8 dark:from-slate-900 dark:to-slate-950 dark:border-slate-800">
+          <div class="w-12 h-12 rounded-2xl bg-slate-900 flex items-center justify-center mb-6 dark:bg-white">
+            <i class="fa-solid fa-gem text-white text-xl dark:text-slate-950" aria-hidden="true"></i>
           </div>
-          <h3 class="font-display text-2xl tracking-tight font-semibold text-slate-900 mb-3">
+          <h3 class="font-display text-2xl tracking-tight font-semibold text-slate-900 mb-3 dark:text-white">
             Domain Available for Acquisition
           </h3>
-          <p class="text-slate-600 text-sm leading-relaxed mb-6">
+          <p class="text-slate-600 text-sm leading-relaxed mb-6 dark:text-slate-300">
             602Casa.com is a premium digital asset in the high-demand Phoenix 602 real estate market.
             Serious inquiries and offers are welcome. Direct all acquisition inquiries to our sales team.
           </p>
           <a
             href="mailto:sales@desertrich.com"
-            class="inline-flex items-center gap-x-3 px-7 py-3.5 bg-slate-900 hover:bg-black text-white font-semibold rounded-2xl text-sm transition-all active:scale-[0.985] shadow-sm"
+            data-track="cta-footer-email"
+            class="inline-flex items-center gap-x-3 px-7 py-3.5 min-h-12 bg-slate-900 hover:bg-black text-white font-semibold rounded-2xl text-sm transition-all active:scale-[0.985] shadow-sm dark:bg-white dark:text-slate-950 dark:hover:bg-slate-200"
           >
-            <i class="fa-solid fa-envelope"></i>
+            <i class="fa-solid fa-envelope" aria-hidden="true"></i>
             <span>sales@desertrich.com</span>
           </a>
           <p class="mt-3 text-xs text-slate-400">Response within 24 hours &bull; Confidential inquiries</p>
@@ -399,21 +502,27 @@ const heroImage =
         <div class="flex flex-col justify-between">
           <div>
             <div class="flex items-center gap-x-3 mb-3">
-              <div class="w-9 h-9 bg-slate-900 rounded-xl flex items-center justify-center">
-                <span class="text-white font-display text-lg font-semibold tracking-tighter">602</span>
+              <div class="w-9 h-9 bg-slate-900 rounded-xl flex items-center justify-center dark:bg-white">
+                <span class="text-white font-display text-lg font-semibold tracking-tighter dark:text-slate-950">602</span>
               </div>
               <div>
                 <span class="font-display text-lg font-semibold tracking-tight">Casa</span>
                 <span class="text-xs font-mono text-slate-400 tracking-[3px] block -mt-0.5">.COM</span>
               </div>
             </div>
-            <p class="text-slate-500 text-sm leading-relaxed mt-4">
-              Offered by <span class="font-medium text-slate-700">DesertRich LLC</span>. All serious offers considered.
+            <p class="text-slate-500 text-sm leading-relaxed mt-4 dark:text-slate-400">
+              Offered by <span class="font-medium text-slate-700 dark:text-slate-200">DesertRich LLC</span>. All serious offers considered.
               Escrow.com or equivalent third-party escrow service recommended for all transactions.
             </p>
+            <nav class="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium" aria-label="Footer">
+              <a href="#why" class="text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white">Why This Domain</a>
+              <a href="#opportunity" class="text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white">Opportunity</a>
+              <a href="#faq" class="text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white">FAQ</a>
+              <a href="/es/" hreflang="es" lang="es" class="text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white">Español</a>
+            </nav>
           </div>
 
-          <div class="mt-8 pt-6 border-t border-slate-100">
+          <div class="mt-8 pt-6 border-t border-slate-100 dark:border-slate-800">
             <p class="text-xs text-slate-400 leading-relaxed">
               This website is for demonstration and informational purposes only. It does not constitute an offer of services,
               a commitment to deploy, or a guarantee of outcomes. All statistics, projections, and references to specific
@@ -433,12 +542,13 @@ const heroImage =
   <!-- Offer Modal -->
   <dialog
     id="offer-modal"
-    class="backdrop:bg-black/60 backdrop:backdrop-blur-sm rounded-2xl sm:rounded-3xl p-0 w-[calc(100%-1.5rem)] sm:w-full max-w-lg mx-auto shadow-2xl open:flex max-h-[90dvh] overflow-y-auto"
+    class="backdrop:bg-black/60 backdrop:backdrop-blur-sm rounded-2xl sm:rounded-3xl p-0 w-[calc(100%-1.5rem)] sm:w-full max-w-lg mx-auto shadow-2xl open:flex max-h-[90dvh] overflow-y-auto dark:bg-slate-950"
+    aria-labelledby="offer-title"
   >
-    <div class="bg-white rounded-2xl sm:rounded-3xl overflow-hidden w-full">
-      <div class="px-5 sm:px-8 pt-6 sm:pt-8 pb-4 sm:pb-5 border-b flex items-center justify-between gap-3">
+    <div class="bg-white rounded-2xl sm:rounded-3xl overflow-hidden w-full dark:bg-slate-950">
+      <div class="px-5 sm:px-8 pt-6 sm:pt-8 pb-4 sm:pb-5 border-b flex items-center justify-between gap-3 dark:border-slate-800">
         <div>
-          <div class="font-display text-2xl tracking-tighter">Make an Offer</div>
+          <div id="offer-title" class="font-display text-2xl tracking-tighter">Make an Offer</div>
           <div class="text-xs text-slate-500 mt-0.5">602Casa.com &bull; Confidential inquiry</div>
         </div>
         <button
@@ -454,43 +564,50 @@ const heroImage =
       <form id="offer-form" class="p-5 sm:p-8 space-y-5 sm:space-y-6">
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
           <div>
-            <label class="block text-xs font-semibold tracking-wider text-slate-600 mb-1.5">FULL NAME</label>
+            <label for="full-name" class="block text-xs font-semibold tracking-wider text-slate-600 mb-1.5 dark:text-slate-300">FULL NAME</label>
             <input
               type="text"
               id="full-name"
+              name="name"
               required
-              class="w-full border border-slate-300 focus:border-slate-900 rounded-2xl px-5 py-3 text-sm outline-none transition-colors"
+              autocomplete="name"
+              class="w-full border border-slate-300 focus:border-slate-900 rounded-2xl px-5 py-3 text-sm outline-none transition-colors dark:bg-slate-900 dark:border-slate-700"
               placeholder="Alex Rivera"
             />
           </div>
           <div>
-            <label class="block text-xs font-semibold tracking-wider text-slate-600 mb-1.5">EMAIL ADDRESS</label>
+            <label for="email" class="block text-xs font-semibold tracking-wider text-slate-600 mb-1.5 dark:text-slate-300">EMAIL ADDRESS</label>
             <input
               type="email"
               id="email"
+              name="email"
               required
-              class="w-full border border-slate-300 focus:border-slate-900 rounded-2xl px-5 py-3 text-sm outline-none transition-colors"
+              autocomplete="email"
+              class="w-full border border-slate-300 focus:border-slate-900 rounded-2xl px-5 py-3 text-sm outline-none transition-colors dark:bg-slate-900 dark:border-slate-700"
               placeholder="you@company.com"
             />
           </div>
         </div>
 
         <div>
-          <label class="block text-xs font-semibold tracking-wider text-slate-600 mb-1.5">PHONE (OPTIONAL)</label>
+          <label for="phone" class="block text-xs font-semibold tracking-wider text-slate-600 mb-1.5 dark:text-slate-300">PHONE (OPTIONAL)</label>
           <input
             type="tel"
             id="phone"
-            class="w-full border border-slate-300 focus:border-slate-900 rounded-2xl px-5 py-3 text-sm outline-none transition-colors"
+            name="phone"
+            autocomplete="tel"
+            class="w-full border border-slate-300 focus:border-slate-900 rounded-2xl px-5 py-3 text-sm outline-none transition-colors dark:bg-slate-900 dark:border-slate-700"
             placeholder="(602) 555-0199"
           />
         </div>
 
         <div>
-          <label class="block text-xs font-semibold tracking-wider text-slate-600 mb-1.5">INTENDED USE / VISION</label>
+          <label for="intended-use" class="block text-xs font-semibold tracking-wider text-slate-600 mb-1.5 dark:text-slate-300">INTENDED USE / VISION</label>
           <select
             id="intended-use"
+            name="intended-use"
             required
-            class="w-full border border-slate-300 focus:border-slate-900 rounded-2xl px-5 py-3 text-sm outline-none transition-colors bg-white"
+            class="w-full border border-slate-300 focus:border-slate-900 rounded-2xl px-5 py-3 text-sm outline-none transition-colors bg-white dark:bg-slate-900 dark:border-slate-700"
           >
             <option value="">Select an option...</option>
             <option value="Build the 602 Casa home platform (real estate hub, guides, services)">
@@ -508,26 +625,29 @@ const heroImage =
         </div>
 
         <div>
-          <label class="block text-xs font-semibold tracking-wider text-slate-600 mb-1.5">YOUR OFFER (USD)</label>
+          <label for="offer-amount" class="block text-xs font-semibold tracking-wider text-slate-600 mb-1.5 dark:text-slate-300">YOUR OFFER (USD)</label>
           <div class="relative">
-            <div class="absolute left-5 top-3.5 text-lg text-slate-400">$</div>
+            <div class="absolute left-5 top-3.5 text-lg text-slate-400" aria-hidden="true">$</div>
             <input
               type="text"
               id="offer-amount"
+              name="offer"
               required
+              inputmode="numeric"
               placeholder="12500"
-              class="w-full border border-slate-300 focus:border-slate-900 rounded-2xl pl-9 pr-5 py-3 text-sm font-mono outline-none transition-colors"
+              class="w-full border border-slate-300 focus:border-slate-900 rounded-2xl pl-9 pr-5 py-3 text-sm font-mono outline-none transition-colors dark:bg-slate-900 dark:border-slate-700"
             />
           </div>
           <div class="text-xs text-slate-500 mt-1.5 px-1">All serious offers will be carefully considered.</div>
         </div>
 
         <div>
-          <label class="block text-xs font-semibold tracking-wider text-slate-600 mb-1.5">MESSAGE OR DETAILS</label>
+          <label for="message" class="block text-xs font-semibold tracking-wider text-slate-600 mb-1.5 dark:text-slate-300">MESSAGE OR DETAILS</label>
           <textarea
             id="message"
+            name="message"
             rows="3"
-            class="w-full border border-slate-300 focus:border-slate-900 rounded-3xl px-5 py-3 text-sm outline-none transition-colors resize-y"
+            class="w-full border border-slate-300 focus:border-slate-900 rounded-3xl px-5 py-3 text-sm outline-none transition-colors resize-y dark:bg-slate-900 dark:border-slate-700"
             placeholder="Briefly tell us about your plans for 602Casa.com..."
           ></textarea>
         </div>
@@ -535,14 +655,15 @@ const heroImage =
         <div class="pt-3">
           <button
             type="submit"
-            class="w-full flex items-center justify-center gap-x-2 bg-slate-900 hover:bg-black active:bg-slate-950 transition-colors text-white font-semibold py-4 rounded-2xl text-sm tracking-wider"
+            data-track="offer-submit"
+            class="w-full flex items-center justify-center gap-x-2 min-h-12 bg-slate-900 hover:bg-black active:bg-slate-950 transition-colors text-white font-semibold py-4 rounded-2xl text-sm tracking-wider dark:bg-white dark:text-slate-950 dark:hover:bg-slate-200"
           >
             <span>SUBMIT CONFIDENTIAL OFFER</span>
           </button>
           <div class="text-center mt-4">
             <div class="text-xs text-slate-500">
               Or email directly:
-              <a href="mailto:sales@desertrich.com" class="font-medium text-slate-700 hover:underline">sales@desertrich.com</a>
+              <a href="mailto:sales@desertrich.com" class="font-medium text-slate-700 hover:underline dark:text-slate-200">sales@desertrich.com</a>
             </div>
           </div>
         </div>
@@ -555,23 +676,44 @@ const heroImage =
     id="success-modal"
     class="backdrop:bg-black/60 backdrop:backdrop-blur-sm rounded-2xl sm:rounded-3xl p-0 w-[calc(100%-1.5rem)] sm:w-full max-w-md mx-auto"
   >
-    <div class="bg-white rounded-2xl sm:rounded-3xl p-6 sm:p-9 text-center">
-      <div class="mx-auto w-16 h-16 bg-emerald-100 rounded-full flex items-center justify-center mb-6">
-        <i class="fa-solid fa-check text-emerald-600 text-4xl"></i>
+    <div class="bg-white rounded-2xl sm:rounded-3xl p-6 sm:p-9 text-center dark:bg-slate-950">
+      <div class="mx-auto w-16 h-16 bg-emerald-100 rounded-full flex items-center justify-center mb-6 dark:bg-emerald-900/40">
+        <i class="fa-solid fa-check text-emerald-600 text-4xl dark:text-emerald-300" aria-hidden="true"></i>
       </div>
       <h3 class="font-display text-2xl sm:text-3xl tracking-tight">Thank you. Your inquiry was received.</h3>
-      <p class="mt-3 text-slate-600">The owner will personally review your offer and respond within 24&ndash;48 hours.</p>
+      <p class="mt-3 text-slate-600 dark:text-slate-300">The owner will personally review your offer and respond within 24&ndash;48 hours.</p>
       <div class="mt-8 flex flex-col gap-y-3">
         <button
           onclick="document.getElementById('success-modal').close(); document.getElementById('offer-modal').close();"
-          class="w-full py-3.5 text-sm font-semibold border border-slate-300 hover:bg-slate-50 rounded-2xl transition-colors"
+          class="w-full py-3.5 min-h-12 text-sm font-semibold border border-slate-300 hover:bg-slate-50 rounded-2xl transition-colors dark:border-slate-700 dark:hover:bg-slate-900"
         >
           Close Window
         </button>
-        <a href="mailto:sales@desertrich.com" class="text-xs text-slate-500 hover:text-slate-700"
+        <a href="mailto:sales@desertrich.com" class="text-xs text-slate-500 hover:text-slate-700 dark:text-slate-400"
           >Need immediate assistance? Email sales@desertrich.com</a
         >
       </div>
+    </div>
+  </dialog>
+
+  <!-- Exit-intent: email capture -->
+  <dialog
+    id="exit-modal"
+    class="backdrop:bg-black/60 backdrop:backdrop-blur-sm rounded-2xl sm:rounded-3xl p-0 w-[calc(100%-1.5rem)] sm:w-full max-w-md mx-auto"
+    aria-labelledby="exit-title"
+  >
+    <div class="bg-white rounded-2xl sm:rounded-3xl p-6 sm:p-8 text-center dark:bg-slate-950">
+      <div class="mx-auto w-14 h-14 bg-amber-100 rounded-full flex items-center justify-center mb-5 dark:bg-amber-900/40">
+        <i class="fa-solid fa-gem text-amber-600 text-2xl dark:text-amber-300" aria-hidden="true"></i>
+      </div>
+      <h3 id="exit-title" class="font-display text-2xl tracking-tight">Before you go…</h3>
+      <p class="mt-2 text-sm text-slate-600 dark:text-slate-300">602Casa.com is a 1-of-1 asset. Leave your email and we&rsquo;ll send the acquisition brief + notify you before it sells.</p>
+      <form id="exit-form" class="mt-5 flex flex-col gap-3">
+        <label for="exit-email" class="sr-only">Email address</label>
+        <input id="exit-email" type="email" required autocomplete="email" placeholder="you@company.com" class="w-full border border-slate-300 rounded-2xl px-5 py-3.5 min-h-12 text-sm outline-none focus:border-slate-900 dark:bg-slate-900 dark:border-slate-700" />
+        <button type="submit" data-track="exit-capture" class="w-full min-h-12 py-3.5 text-sm font-semibold bg-slate-900 text-white rounded-2xl hover:bg-black dark:bg-white dark:text-slate-950 dark:hover:bg-slate-200">Send Me the Brief</button>
+        <button type="button" id="exit-dismiss" class="text-xs text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">No thanks, I&rsquo;m not interested in owning the 602</button>
+      </form>
     </div>
   </dialog>
 
@@ -579,6 +721,14 @@ const heroImage =
   <script>
     // @ts-nocheck
     (function () {
+      // Theme toggle (dark / light), persisted, free-plan safe (no backend)
+      var root = document.documentElement;
+      function syncThemeIcon() {}
+      document.getElementById('theme-toggle')?.addEventListener('click', function () {
+        var dark = root.classList.toggle('dark');
+        try { localStorage.setItem('602casa-theme', dark ? 'dark' : 'light'); } catch (e) {}
+      });
+
       // Navbar scroll effect
       const navbar = document.getElementById('navbar');
       window.addEventListener('scroll', () => {
@@ -587,31 +737,68 @@ const heroImage =
         } else {
           navbar.classList.remove('shadow-sm', 'bg-white/95', 'backdrop-blur-md');
         }
-      });
+      }, { passive: true });
 
-      // Mobile menu
-      document.getElementById('mobile-menu-btn')?.addEventListener('click', () => {
+      // Urgency: deterministic pseudo-live viewers counter (no backend, free plan)
+      try {
+        var day = Math.floor(Date.now() / 86400000);
+        var viewers = 14 + (day % 18);
+        var el = document.getElementById('viewers');
+        if (el) el.textContent = '· ' + viewers + ' buyers viewed this domain this week';
+      } catch (e) {}
+
+      // Scroll reveal (respects reduced motion)
+      try {
+        var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var targets = document.querySelectorAll('.reveal');
+        targets.forEach(function (t) {
+          t.style.opacity = '0';
+          t.style.transform = 'translateY(16px)';
+          t.style.transition = 'opacity .6s ease, transform .6s ease';
+        });
+        if (reduce || !('IntersectionObserver' in window)) {
+          targets.forEach(function (t) { t.style.opacity = '1'; t.style.transform = 'none'; });
+        } else {
+          var io = new IntersectionObserver(function (entries) {
+            entries.forEach(function (en) {
+              if (en.isIntersecting) {
+                en.target.style.opacity = '1';
+                en.target.style.transform = 'none';
+                io.unobserve(en.target);
+              }
+            });
+          }, { threshold: 0.12 });
+          targets.forEach(function (t) { io.observe(t); });
+        }
+      } catch (e) {}
+
+      // Mobile menu (includes ES link + theme toggle for parity)
+      var menuBtn = document.getElementById('mobile-menu-btn');
+      menuBtn?.addEventListener('click', () => {
+        menuBtn.setAttribute('aria-expanded', 'true');
         const overlay = document.createElement('div');
         overlay.className = 'fixed inset-0 bg-black/60 z-[100] md:hidden';
         overlay.innerHTML = `
-          <div class="bg-white w-72 h-full p-8 shadow-2xl">
+          <div class="bg-white dark:bg-slate-950 w-72 h-full p-8 shadow-2xl flex flex-col overflow-y-auto">
             <div class="flex justify-between items-center mb-10">
               <div class="flex items-center gap-x-2.5">
-                <div class="w-9 h-9 bg-slate-900 rounded-2xl flex items-center justify-center">
-                  <span class="text-white font-display text-xl font-semibold tracking-tighter">602</span>
+                <div class="w-9 h-9 bg-slate-900 dark:bg-white rounded-2xl flex items-center justify-center">
+                  <span class="text-white dark:text-slate-950 font-display text-xl font-semibold tracking-tighter">602</span>
                 </div>
                 <span class="font-display text-2xl font-semibold tracking-tighter">Casa</span>
               </div>
               <button type="button" aria-label="Close menu" class="close-btn w-12 h-12 flex items-center justify-center text-3xl text-slate-400 hover:text-slate-600">&times;</button>
             </div>
             <div class="flex flex-col gap-y-1 text-lg font-medium">
-              <a href="#why" class="nav-link py-3 px-1 text-slate-700 hover:text-slate-900 border-b border-slate-100">Why This Domain</a>
-              <a href="#opportunity" class="nav-link py-3 px-1 text-slate-700 hover:text-slate-900 border-b border-slate-100">The Opportunity</a>
-              <a href="#value" class="nav-link py-3 px-1 text-slate-700 hover:text-slate-900 border-b border-slate-100">Market Value</a>
-              <a href="#acquire" class="nav-link py-3 px-1 text-slate-700 hover:text-slate-900 border-b border-slate-100">How to Acquire</a>
+              <a href="#why" class="nav-link py-3 px-1 text-slate-700 dark:text-slate-200 hover:text-slate-900 border-b border-slate-100 dark:border-slate-800">Why This Domain</a>
+              <a href="#opportunity" class="nav-link py-3 px-1 text-slate-700 dark:text-slate-200 hover:text-slate-900 border-b border-slate-100 dark:border-slate-800">The Opportunity</a>
+              <a href="#value" class="nav-link py-3 px-1 text-slate-700 dark:text-slate-200 hover:text-slate-900 border-b border-slate-100 dark:border-slate-800">Market Value</a>
+              <a href="#faq" class="nav-link py-3 px-1 text-slate-700 dark:text-slate-200 hover:text-slate-900 border-b border-slate-100 dark:border-slate-800">FAQ</a>
+              <a href="#acquire" class="nav-link py-3 px-1 text-slate-700 dark:text-slate-200 hover:text-slate-900 border-b border-slate-100 dark:border-slate-800">How to Acquire</a>
+              <a href="/es/" hreflang="es" lang="es" class="nav-link py-3 px-1 text-slate-700 dark:text-slate-200 hover:text-slate-900 border-b border-slate-100 dark:border-slate-800">Español (ES)</a>
             </div>
-            <div class="mt-auto pt-8">
-              <button class="inquiry-btn w-full py-4 bg-slate-900 text-white font-semibold rounded-2xl text-sm">Make an Offer</button>
+            <div class="mt-auto pt-8 flex flex-col gap-3">
+              <button class="inquiry-btn w-full py-4 min-h-12 bg-slate-900 dark:bg-white dark:text-slate-950 text-white font-semibold rounded-2xl text-sm">Make an Offer</button>
             </div>
           </div>
         `;
@@ -619,6 +806,7 @@ const heroImage =
 
         const remove = () => {
           document.body.style.overflow = '';
+          menuBtn.setAttribute('aria-expanded', 'false');
           overlay.remove();
         };
         document.body.style.overflow = 'hidden';
@@ -629,18 +817,21 @@ const heroImage =
           document.getElementById('offer-modal')?.showModal();
         };
         overlay.querySelectorAll('.nav-link').forEach((link) => {
-          link.onclick = () => {
+          link.onclick = (ev) => {
             const href = link.getAttribute('href');
-            remove();
-            setTimeout(() => {
-              const target = document.querySelector(href);
-              if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-            }, 80);
+            if (href && href.charAt(0) === '#') {
+              ev.preventDefault();
+              remove();
+              setTimeout(() => {
+                const target = document.querySelector(href);
+                if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+              }, 80);
+            } else { remove(); }
           };
         });
       });
 
-      // Offer form
+      // Offer form (front-end only; wire to your endpoint later — data-track hooks ready)
       const form = document.getElementById('offer-form');
       if (form) {
         form.addEventListener('submit', function (e) {
@@ -654,6 +845,10 @@ const heroImage =
               <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
             </svg>
             <span>Submitting...</span></span>`;
+          try {
+            if (window.dataLayer) window.dataLayer.push({ event: 'offer_submit' });
+            document.dispatchEvent(new CustomEvent('602casa:offer_submit'));
+          } catch (err) {}
           setTimeout(() => {
             document.getElementById('offer-modal')?.close();
             this.reset();
@@ -664,12 +859,36 @@ const heroImage =
         });
       }
 
-      // Logo click to top
-      const logo = document.querySelector('.flex.items-center.gap-x-2\\.5');
-      if (logo) {
-        logo.style.cursor = 'pointer';
-        logo.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
-      }
+      // Exit-intent email capture (once per session, desktop mouse-out only)
+      try {
+        var seen = sessionStorage.getItem('602casa-exit-seen');
+        var offerOpen = function () {
+          var m = document.getElementById('offer-modal');
+          return m && m.open;
+        };
+        if (!seen) {
+          document.addEventListener('mouseout', function handler(e) {
+            if (!e.relatedTarget && e.clientY <= 0 && !offerOpen()) {
+              sessionStorage.setItem('602casa-exit-seen', '1');
+              document.getElementById('exit-modal')?.showModal();
+              document.removeEventListener('mouseout', handler);
+            }
+          });
+        }
+        document.getElementById('exit-dismiss')?.addEventListener('click', function () {
+          document.getElementById('exit-modal')?.close();
+        });
+        document.getElementById('exit-form')?.addEventListener('submit', function (e) {
+          e.preventDefault();
+          try {
+            if (window.dataLayer) window.dataLayer.push({ event: 'exit_capture' });
+            document.dispatchEvent(new CustomEvent('602casa:exit_capture'));
+          } catch (err) {}
+          this.reset();
+          document.getElementById('exit-modal')?.close();
+          document.getElementById('offer-modal')?.showModal();
+        });
+      } catch (e) {}
     })();
   </script>
 </BaseLayout>

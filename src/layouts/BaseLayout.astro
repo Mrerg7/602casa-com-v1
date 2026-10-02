@@ -5,12 +5,18 @@ export interface Props {
   title: string;
   description: string;
   ogImage?: string;
+  lang?: string;
+  alternateEs?: string;
+  alternateEn?: string;
 }
 
 const {
   title,
   description,
   ogImage = new URL('/favicon.svg', Astro.site).toString(),
+  lang = 'en',
+  alternateEs = new URL('/es/', Astro.site).toString(),
+  alternateEn = new URL('/', Astro.site).toString(),
 } = Astro.props;
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site).toString();
@@ -42,7 +48,7 @@ const productSchema = {
         '@type': 'ContactPoint',
         email: 'sales@desertrich.com',
         contactType: 'sales',
-        availableLanguage: 'English',
+        availableLanguage: ['English', 'Spanish'],
       },
     },
     shippingDetails: {
@@ -79,21 +85,84 @@ const productSchema = {
     },
   },
 };
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: [
+    {
+      '@type': 'Question',
+      name: 'Is 602Casa.com available for purchase?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Yes. 602Casa.com is a premium domain available now for acquisition. All serious offers are considered and transactions are completed via secure escrow (Escrow.com or equivalent).',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'How does the domain transfer work?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'After agreeing on terms, funds are held by a licensed escrow service. The domain is pushed or transferred via auth code from Cloudflare registrar within 1-3 business days after funds clear.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'Why is 602Casa.com valuable for Phoenix real estate?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'It combines Phoenix\u2019s iconic 602 area code with \u201ccasa\u201d (home in Spanish), is only 8 characters, bilingual, memorable, and an exact-match brand for homes in central Phoenix neighborhoods like Arcadia, Biltmore, and Camelback.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'Can I make an offer in Spanish?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'S\u00ed. Aceptamos consultas en espa\u00f1ol. Visite nuestra versi\u00f3n en espa\u00f1ol o escriba a sales@desertrich.com.',
+      },
+    },
+  ],
+};
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    {
+      '@type': 'ListItem',
+      position: 1,
+      name: 'Home',
+      item: Astro.site?.toString(),
+    },
+  ],
+};
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={lang} class="scroll-smooth">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="robots" content="index, follow" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
     <meta name="theme-color" content="#0f172a" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta
+      name="keywords"
+      content="buy .com domain, 602Casa.com for sale, premium domain names, Phoenix real estate domain, domain marketplace, investment domains, brandable domains, casa domain, 602 area code"
+    />
+    <meta name="author" content="DesertRich LLC" />
+    <meta name="geo.region" content="US-AZ" />
+    <meta name="geo.placename" content="Phoenix, Arizona" />
 
     <!-- Primary Meta -->
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="google-site-verification" content="Rc0Aaa9IaqMIh6MykVUjSbZVovDxK1nblYTH61Mwyns" />
     <link rel="canonical" href={canonicalURL} />
+    <link rel="alternate" hreflang="en" href={alternateEn} />
+    <link rel="alternate" hreflang="es" href={alternateEs} />
+    <link rel="alternate" hreflang="x-default" href={alternateEn} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preload" as="image" href={ogImage} fetchpriority="high" />
 
@@ -103,27 +172,55 @@ const productSchema = {
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={ogImage} />
+    <meta property="og:image:alt" content="602Casa.com — premium Phoenix real estate domain for sale" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:site_name" content="602Casa.com" />
-    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale" content={lang === 'es' ? 'es_MX' : 'en_US'} />
+    {lang === 'en' && <meta property="og:locale:alternate" content="es_MX" />}
+    {lang === 'es' && <meta property="og:locale:alternate" content="en_US" />}
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image:alt" content="602Casa.com — premium Phoenix real estate domain for sale" />
 
-    <!-- Fonts -->
+    <!-- Performance: preconnect to third-party origins -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://imagedelivery.net" crossorigin />
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com" />
     <link
       href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
       rel="stylesheet"
     />
 
-    <!-- Font Awesome -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <!-- Font Awesome: non-blocking load to keep LCP < 2s -->
+    <link
+      rel="preload"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+      as="style"
+      crossorigin
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+      media="print"
+      onload="this.media='all'"
+      crossorigin
+    />
+    <noscript>
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    </noscript>
+
+    <!-- Prevent dark-mode flash; default light unless user opted into dark -->
+    <script is:inline>
+      try {
+        if (localStorage.getItem('602casa-theme') === 'dark') document.documentElement.classList.add('dark');
+      } catch (e) {}
+    </script>
 
     <!-- Structured Data: WebSite -->
     <script type="application/ld+json" is:inline set:html={`{
@@ -131,6 +228,7 @@ const productSchema = {
       "@type": "WebSite",
       "name": "602Casa.com",
       "url": "${Astro.site}",
+      "inLanguage": ["en", "es"],
       "description": "${description}"
     }`}>
     </script>
@@ -149,12 +247,24 @@ const productSchema = {
         "@type": "ContactPoint",
         "email": "sales@desertrich.com",
         "contactType": "sales",
-        "availableLanguage": "English"
+        "availableLanguage": ["English", "Spanish"]
       }
     }`}>
     </script>
+
+    <!-- Structured Data: FAQ -->
+    <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+
+    <!-- Structured Data: Breadcrumb -->
+    <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
   </head>
-  <body class="bg-slate-50 text-slate-900 antialiased overflow-x-hidden">
+  <body class="bg-slate-50 text-slate-900 antialiased overflow-x-hidden dark:bg-slate-950 dark:text-slate-100">
+    <a
+      href="#main"
+      class="sr-only focus:not-sr-only focus:absolute focus:z-[200] focus:bg-white focus:px-4 focus:py-2 focus:text-sm focus:font-semibold"
+    >
+      Skip to content
+    </a>
     <slot />
   </body>
 </html>
