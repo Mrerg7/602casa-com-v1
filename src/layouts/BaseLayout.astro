@@ -21,69 +21,34 @@ const {
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site).toString();
 
-const productSchema = {
+const websiteSchema = {
   '@context': 'https://schema.org',
-  '@type': 'Product',
-  name: '602Casa.com Premium Domain',
-  description:
-    'Premium .com domain for homes in Phoenix 602 area code. Ideal for real estate platforms, home services, and property branding.',
-  url: Astro.site?.toString(),
-  image: ogImage,
-  category: 'Digital Asset / Domain Name',
-  brand: {
-    '@type': 'Brand',
-    name: '602Casa.com',
-  },
-  offers: {
-    '@type': 'Offer',
-    url: canonicalURL,
-    price: '0',
-    priceCurrency: 'USD',
-    availability: 'https://schema.org/InStock',
-    itemCondition: 'https://schema.org/NewCondition',
-    seller: {
-      '@type': 'Organization',
-      name: 'DesertRich LLC',
-      contactPoint: {
-        '@type': 'ContactPoint',
-        email: 'sales@desertrich.com',
-        contactType: 'sales',
-        availableLanguage: ['English', 'Spanish'],
-      },
+  '@graph': [
+    {
+      '@type': 'WebSite',
+      '@id': `${Astro.site?.toString()}#website`,
+      url: Astro.site?.toString(),
+      name: '602casa.com',
+      description,
+      inLanguage: lang,
     },
-    shippingDetails: {
-      '@type': 'OfferShippingDetails',
-      shippingRate: {
-        '@type': 'MonetaryAmount',
-        value: 0,
-        currency: 'USD',
-      },
-      deliveryTime: {
-        '@type': 'ShippingDeliveryTime',
-        handlingTime: {
-          '@type': 'QuantitativeValue',
-          minValue: 1,
-          maxValue: 3,
-          unitCode: 'DAY',
-        },
-        transitTime: {
-          '@type': 'QuantitativeValue',
-          minValue: 0,
-          maxValue: 0,
-          unitCode: 'DAY',
-        },
-      },
-      shippingDestination: {
-        '@type': 'DefinedRegion',
-        addressCountry: 'US',
-      },
+    {
+      '@type': 'WebPage',
+      '@id': `${canonicalURL}#webpage`,
+      url: canonicalURL,
+      name: title,
+      description,
+      isPartOf: { '@id': `${Astro.site?.toString()}#website` },
+      inLanguage: lang,
     },
-    hasMerchantReturnPolicy: {
-      '@type': 'MerchantReturnPolicy',
-      applicableCountry: 'US',
-      returnPolicyCategory: 'https://schema.org/MerchantReturnNotPermitted',
+    {
+      '@type': 'Thing',
+      '@id': `${Astro.site?.toString()}#domain`,
+      name: '602casa.com',
+      description: 'Concept brand and domain name 602casa.com offered for sale. Serious offers considered via sales@desertrich.com.',
+      url: Astro.site?.toString(),
     },
-  },
+  ],
 };
 
 const faqSchema = {
@@ -235,8 +200,8 @@ const breadcrumbSchema = {
     }`}>
     </script>
 
-    <!-- Structured Data: Product (Domain Listing) -->
-    <script type="application/ld+json" set:html={JSON.stringify(productSchema)} />
+    <!-- Structured Data: WebSite + WebPage + Thing -->
+    <script type="application/ld+json" set:html={JSON.stringify(websiteSchema)} />
 
     <!-- Structured Data: Organization -->
     <script type="application/ld+json" is:inline set:html={`{
