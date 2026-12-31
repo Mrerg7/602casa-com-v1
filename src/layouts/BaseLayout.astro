@@ -131,7 +131,7 @@ const breadcrumbSchema = {
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-    <link rel="preload" as="image" href={ogImage} fetchpriority="high" />
+    <link rel="preload" as="image" href="/images/hero-602casa.avif" type="image/avif" fetchpriority="high" />
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
@@ -154,15 +154,10 @@ const breadcrumbSchema = {
     <meta name="twitter:image" content={ogImage} />
     <meta name="twitter:image:alt" content="602Casa.com — premium Phoenix real estate domain for sale" />
 
-    <!-- Performance: preconnect to third-party origins -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="preconnect" href="https://imagedelivery.net" crossorigin />
+    <!-- Self-hosted subset fonts (latin + latin-ext, variable, font-display: swap) -->
+    <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com" />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
-      rel="stylesheet"
-    />
 
     <!-- Font Awesome: non-blocking load to keep LCP < 2s -->
     <link

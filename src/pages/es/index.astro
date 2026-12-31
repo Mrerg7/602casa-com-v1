@@ -6,10 +6,10 @@ const description =
   '602Casa.com está disponible ahora — dominio .com premium para hogares en Phoenix 602. Envía una oferta confidencial hoy. Transferencia segura vía an escrow provider chosen by buyer and seller. Autoridad bilingüe instantánea para bienes raíces y servicios del hogar.';
 
 const heroImage =
-  'https://imagedelivery.net/-sPAUAWeA405NiWJ0SNIQA/1d8a4b46-271a-4ca8-eac3-da8bf3f59c00/public';
+  '/images/hero-602casa.avif';
 ---
 
-<BaseLayout {title} {description} ogImage={heroImage} lang="es">
+<BaseLayout {title} {description} ogImage="https://imagedelivery.net/-sPAUAWeA405NiWJ0SNIQA/1d8a4b46-271a-4ca8-eac3-da8bf3f59c00/public" lang="es">
   <nav id="navbar" class="bg-white border-b border-slate-200 sticky top-0 z-50 transition-all duration-300 dark:bg-slate-950 dark:border-slate-800" aria-label="Principal">
     <div class="max-w-screen-2xl mx-auto">
       <div class="px-4 sm:px-6 lg:px-8 py-3 sm:py-5 flex items-center justify-between gap-3">
@@ -47,7 +47,7 @@ const heroImage =
 
   <main id="main">
   <header class="relative w-full min-h-[min(85vh,720px)] sm:min-h-[80vh] flex items-end overflow-hidden text-white">
-    <img src={heroImage} alt="Casa al atardecer en Phoenix — dominio premium 602Casa.com en venta" class="absolute inset-0 w-full h-full object-cover object-center" width="1920" height="1080" fetchpriority="high" decoding="async" />
+    <img src={heroImage} alt="Casa al atardecer en Phoenix — dominio premium 602Casa.com en venta" class="absolute inset-0 w-full h-full object-cover object-center" width="1366" height="745" fetchpriority="high" decoding="async" />
     <div class="absolute inset-0 bg-gradient-to-t from-slate-950/95 via-slate-900/75 to-slate-900/35" aria-hidden="true"></div>
     <div class="relative z-10 w-full max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-12 sm:pt-12 sm:pb-16 md:pb-20">
       <div class="max-w-4xl">
@@ -177,8 +177,6 @@ const heroImage =
     </div>
   </dialog>
 
-  <dialog id="success-modal" class="backdrop:bg-black/60 rounded-2xl p-0 w-[calc(100%-1.5rem)] max-w-md mx-auto"><div class="bg-white rounded-2xl p-8 text-center dark:bg-slate-950"><div class="mx-auto w-16 h-16 bg-emerald-100 rounded-full flex items-center justify-center mb-6"><i class="fa-solid fa-check text-emerald-600 text-4xl" aria-hidden="true"></i></div><h3 class="font-display text-2xl">Gracias. Recibimos tu consulta.</h3><p class="mt-3 text-slate-600 dark:text-slate-300">El propietario revisará tu oferta y responderá en 24–48 horas.</p><button onclick="document.getElementById('success-modal').close();document.getElementById('offer-modal').close();" class="mt-8 w-full py-3.5 min-h-12 border border-slate-300 rounded-2xl text-sm font-semibold dark:border-slate-700">Cerrar</button></div></dialog>
-
   <script>
     // @ts-nocheck
     (function () {
@@ -209,13 +207,6 @@ const heroImage =
             else remove();
           };
         });
-      });
-      var form = document.getElementById('offer-form');
-      form?.addEventListener('submit', function (e) {
-        e.preventDefault();
-        var btn = this.querySelector('button[type="submit"]');
-        btn.disabled = true;
-        setTimeout(() => { document.getElementById('offer-modal')?.close(); this.reset(); btn.disabled = false; document.getElementById('success-modal')?.showModal(); }, 1000);
       });
     })();
   </script>
